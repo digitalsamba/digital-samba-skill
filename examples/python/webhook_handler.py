@@ -6,6 +6,7 @@ Demonstrates:
 - Setting up a webhook endpoint
 - Authenticating incoming webhooks
 - Handling different event types
+- Capping request body size and logging identifiers only
 
 Usage:
     pip install fastapi uvicorn
@@ -14,6 +15,7 @@ Usage:
 
 import os
 import hmac
+import json
 from datetime import datetime
 from typing import Optional
 from fastapi import FastAPI, Request, HTTPException, Header
@@ -22,7 +24,12 @@ app = FastAPI(title='Digital Samba Webhook Handler')
 
 # The bearer token you set as `authorization_header` when creating the webhook.
 # Digital Samba sends it verbatim in the Authorization header of every delivery.
-WEBHOOK_TOKEN = os.environ.get('DS_WEBHOOK_TOKEN', 'your-webhook-token')
+WEBHOOK_TOKEN = os.environ.get('DS_WEBHOOK_TOKEN')
+if not WEBHOOK_TOKEN:
+    raise SystemExit('Error: DS_WEBHOOK_TOKEN environment variable required')
+
+# Webhook payloads are small JSON documents; refuse anything larger.
+MAX_BODY_BYTES = 1024 * 1024  # 1 MB
 
 
 def verify_authorization(header_value: Optional[str]) -> bool:
@@ -49,15 +56,14 @@ def handle_session_ended(data: dict):
 
 
 def handle_participant_joined(data: dict):
-    print(f'{data.get("name")} joined room {data.get("room_id")}')
-    print(f'Participant ID: {data.get("participant_id")}')
+    print(f'Participant {data.get("participant_id")} joined room {data.get("room_id")}')
     if data.get('external_id'):
         # Maps to your own user ID — the JWT 'ud' claim
         print(f'External ID: {data.get("external_id")}')
 
 
 def handle_participant_left(data: dict):
-    print(f'{data.get("name")} left room {data.get("room_id")}')
+    print(f'Participant {data.get("participant_id")} left room {data.get("room_id")}')
 
 
 def handle_recording_ready(data: dict):
@@ -89,25 +95,32 @@ async def webhook(
     if not verify_authorization(authorization):
         raise HTTPException(status_code=401, detail='Unauthorized')
 
+    # Read the body in chunks and stop once it exceeds the cap
+    body = bytearray()
+    async for chunk in request.stream():
+        body.extend(chunk)
+        if len(body) > MAX_BODY_BYTES:
+            raise HTTPException(status_code=413, detail='Payload too large')
+
     try:
-        event = await request.json()
-    except Exception:
+        event = json.loads(body)
+    except ValueError:
         raise HTTPException(status_code=400, detail='Invalid JSON')
 
     event_type = event.get('event')
     timestamp = event.get('timestamp')
-    data = event.get('data', {})
+    data = event.get('data') or {}
 
     print(f'\n[{datetime.now().isoformat()}] Received event: {event_type}')
     print(f'Timestamp: {timestamp}')
 
-    # Handle the event
+    # Handle the event. Log identifiers only, not the raw payload,
+    # which can contain participant names and other personal data.
     handler = EVENT_HANDLERS.get(event_type)
     if handler:
         handler(data)
     else:
         print(f'Unhandled event type: {event_type}')
-        print(f'Data: {data}')
 
     return {'status': 'ok'}
 
@@ -140,7 +153,7 @@ curl -X POST https://api.digitalsamba.com/api/v1/webhooks \\
     "endpoint": "https://your-domain.com/webhook",
     "name": "My webhook",
     "events": ["participant_joined", "participant_left"],
-    "authorization_header": "your-webhook-token"
+    "authorization_header": "<your DS_WEBHOOK_TOKEN value>"
   }'
 '''
     }

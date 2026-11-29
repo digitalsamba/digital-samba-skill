@@ -5,6 +5,7 @@
  * - Setting up a webhook endpoint
  * - Authenticating incoming webhooks
  * - Handling different event types
+ * - Capping request body size and logging identifiers only
  *
  * Uses only Node.js built-in modules — no dependencies to install.
  *
@@ -19,7 +20,14 @@ const PORT = process.env.PORT || 3000;
 
 // The bearer token you set as `authorization_header` when creating the webhook.
 // Digital Samba sends it verbatim in the Authorization header of every delivery.
-const WEBHOOK_TOKEN = process.env.DS_WEBHOOK_TOKEN || 'your-webhook-token';
+const WEBHOOK_TOKEN = process.env.DS_WEBHOOK_TOKEN;
+if (!WEBHOOK_TOKEN) {
+  console.error('Error: DS_WEBHOOK_TOKEN environment variable required');
+  process.exit(1);
+}
+
+// Webhook payloads are small JSON documents; refuse anything larger.
+const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
 
 // Constant-time comparison. timingSafeEqual throws when lengths differ,
 // so compare lengths first and keep the comparison itself constant-time.
@@ -51,8 +59,7 @@ const eventHandlers = {
   },
 
   participant_joined: (data) => {
-    console.log(`${data.name} joined room ${data.room_id}`);
-    console.log(`Participant ID: ${data.participant_id}`);
+    console.log(`Participant ${data.participant_id} joined room ${data.room_id}`);
     if (data.external_id) {
       // Maps to your own user ID — the JWT 'ud' claim
       console.log(`External ID: ${data.external_id}`);
@@ -60,7 +67,7 @@ const eventHandlers = {
   },
 
   participant_left: (data) => {
-    console.log(`${data.name} left room ${data.room_id}`);
+    console.log(`Participant ${data.participant_id} left room ${data.room_id}`);
   },
 
   recording_ready: (data) => {
@@ -75,33 +82,46 @@ const eventHandlers = {
 // Create HTTP server
 const server = http.createServer((req, res) => {
   if (req.method === 'POST' && req.url === '/webhook') {
+    // Authenticate the delivery before reading or trusting the body
+    if (!verifyAuthorization(req.headers['authorization'])) {
+      console.error('Rejected webhook: Authorization header did not match');
+      res.writeHead(401);
+      res.end('Unauthorized');
+      req.resume();
+      return;
+    }
+
     let body = '';
+    let size = 0;
+    let tooLarge = false;
 
     req.on('data', (chunk) => {
+      if (tooLarge) return;
+      size += chunk.length;
+      if (size > MAX_BODY_BYTES) {
+        tooLarge = true;
+        res.writeHead(413, { Connection: 'close' });
+        res.end('Payload too large');
+        return;
+      }
       body += chunk;
     });
 
     req.on('end', () => {
-      // Authenticate the delivery before trusting anything in the body
-      if (!verifyAuthorization(req.headers['authorization'])) {
-        console.error('Rejected webhook: Authorization header did not match');
-        res.writeHead(401);
-        res.end('Unauthorized');
-        return;
-      }
+      if (tooLarge) return;
 
       try {
         const event = JSON.parse(body);
         console.log(`\nReceived event: ${event.event}`);
         console.log(`Timestamp: ${event.timestamp}`);
 
-        // Handle the event
+        // Handle the event. Log identifiers only, not the raw payload,
+        // which can contain participant names and other personal data.
         const handler = eventHandlers[event.event];
         if (handler) {
-          handler(event.data);
+          handler(event.data || {});
         } else {
           console.log(`Unhandled event type: ${event.event}`);
-          console.log('Data:', JSON.stringify(event.data, null, 2));
         }
 
         res.writeHead(200);
@@ -142,7 +162,7 @@ curl -X POST https://api.digitalsamba.com/api/v1/webhooks \\
     "endpoint": "https://your-domain.com/webhook",
     "name": "My webhook",
     "events": ["participant_joined", "participant_left"],
-    "authorization_header": "${WEBHOOK_TOKEN}"
+    "authorization_header": "<your DS_WEBHOOK_TOKEN value>"
   }'
 `);
 });

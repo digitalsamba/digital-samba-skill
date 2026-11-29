@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.11] - 2026-11-29
+
+### Security
+
+- Webhook handler examples (Node and Python) now exit at startup if `DS_WEBHOOK_TOKEN` is unset, instead of falling back to a known default token
+- Node example no longer prints the configured token in its startup instructions (placeholder shown instead)
+- Both examples cap request bodies at 1 MB (413 above that); the Node example authenticates before reading the body
+- Both examples log event names and IDs only, no longer participant names or raw payloads of unhandled events
+
 ## [1.2.10] - 2026-11-23
 
 ### Added
