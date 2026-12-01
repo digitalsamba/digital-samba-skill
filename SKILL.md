@@ -134,6 +134,12 @@ Assign roles via JWT `role` field. Common roles:
 2. **JWT tokens** → Client-side room access (signed with the developer key using HS256)
 3. **Never expose developer key to browsers** — use it only on your server
 
+### Destructive Operations
+Many endpoints permanently delete data in a shared team account, and there is no restore endpoint for them (only archived recordings can be unarchived). This includes deleting rooms, the `/resources` hard deletes, bulk deletes of recordings, chat, transcripts, polls and quizzes, `DELETE /api/v1/rooms` by tag, and the `delete_resources`, `delete_history` (PII anonymisation) and `delete_library` flags.
+- **Confirm with the user before running any delete**, stating exactly what will be removed and from which rooms or sessions
+- Prefer the narrowest call (one recording, not all of a room's recordings), and leave the optional flags `false` unless the user asked for them
+- Deleting a room with a live session kicks its participants; `DELETE /api/v1/rooms` by tag is asynchronous (`202`) and cannot be cancelled
+
 ## Common Errors
 
 ### API Errors

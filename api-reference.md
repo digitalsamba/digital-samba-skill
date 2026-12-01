@@ -517,11 +517,20 @@ Get room details. `{room}` can be UUID or friendly_url.
 ### PATCH /api/v1/rooms/{room}
 Update room settings.
 
+> **Irreversible.** The delete endpoints below permanently remove data; there is no restore. Confirm with the user before calling them. See "Destructive Operations" in SKILL.md.
+
 ### DELETE /api/v1/rooms/{room}
-Delete a room.
+Delete a room. If it has a live session, participants are kicked first, and the optional flags below are not allowed (the request fails if any is `true`). A room with session history is soft-deleted (record kept for reporting); a room with no history is permanently deleted with its breakout rooms and logo files.
+
+**Request Body** (optional, all default `false`):
+| Field | Type | Description |
+|-------|------|-------------|
+| `delete_resources` | boolean | Permanently delete all session content for the room (recordings, chat, transcripts and summaries, Q&A, poll and quiz results, restreams, shared files, breakout rooms, banned participants) |
+| `delete_history` | boolean | Anonymise PII for all archived participants of this room |
+| `delete_library` | boolean | Permanently delete the room's content library |
 
 ### DELETE /api/v1/rooms/{room}/resources
-Hard delete all stored resource data for a room. Returns `400` if the room has a live session.
+Permanently delete all content generated across all sessions in this room (recordings, chat, transcripts and summaries, Q&A, poll and quiz results, restreams, shared files, breakout rooms, banned participants). The room record is kept. Returns `400` if the room has a live session.
 
 **Request Body** (optional):
 | Field | Type | Description |
@@ -530,7 +539,7 @@ Hard delete all stored resource data for a room. Returns `400` if the room has a
 | `delete_library` | boolean | Delete the room's content library |
 
 ### DELETE /api/v1/rooms
-Delete all rooms that have any of the specified tags. Rooms with active sessions are skipped.
+Queue deletion of all rooms that have any of the specified tags. Returns `202 Accepted` immediately; deletion runs in the background. Rooms with active sessions are skipped. Each matching room is permanently deleted along with its sessions, participants, roles and permissions.
 
 **Request Body**:
 ```json
@@ -1223,7 +1232,7 @@ Delete all quizzes for a session.
 Delete all recordings for a session.
 
 ### DELETE /api/v1/sessions/{session}/resources
-Hard delete all stored resource data for a specific session. Returns `400` if the session is still live.
+Permanently delete all content generated during the session (recordings, chat, transcripts and summaries, Q&A, poll and quiz responses and results, restreams, shared files, banned participants). The session record is kept. Returns `400` if the session is still live.
 
 **Request Body** (optional):
 | Field | Type | Description |

@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.12] - 2026-12-01
+
+### Added
+
+- "Destructive Operations" section in SKILL.md: which calls permanently delete data, confirm with the user before any delete, prefer the narrowest call, leave the delete flags off unless asked
+
+### Changed
+
+- `DELETE /api/v1/rooms/{room}`: documented the optional `delete_resources`, `delete_history` and `delete_library` flags, soft vs permanent deletion, and that participants in a live session are kicked
+- `DELETE /api/v1/rooms` by tag: returns `202` and deletes asynchronously; rooms are deleted permanently with their sessions, participants, roles and permissions
+- Room and session `/resources` deletes now list exactly what is permanently removed; added an irreversibility note above the room delete endpoints
+
 ## [1.2.11] - 2026-11-29
 
 ### Security
