@@ -1,7 +1,7 @@
 # Digital Samba Embedded SDK Reference
 
 **Package**: `@digitalsamba/embedded-sdk`
-**Version**: 0.0.58
+**Version**: 0.0.59
 **License**: BSD-2-Clause
 
 ## Installation
@@ -355,7 +355,7 @@ sambaFrame.on('*', (event) => {
 |-------|---------|-------------|
 | `recordingStarted` | - | Recording began |
 | `recordingStopped` | - | Recording ended |
-| `recordingFailed` | `{ error }` | Recording error |
+| `recordingFailed` | - | Recording failed due to an unexpected error. No `data` |
 
 #### UI Events
 
@@ -382,6 +382,7 @@ sambaFrame.on('*', (event) => {
 | `captionsDisabled` | - | Captions turned off |
 | `captionsFontSizeChanged` | `{ fontSize }` | Caption size changed |
 | `captionsSpokenLanguageChanged` | `{ language }` | Spoken language changed |
+| `transcriptionFailed` | `{ type, user }` or none | Live captions failed while transcription is running. With `data`: one speaker's captions failed; `type` is `local` (your own) or `remote`, `user` is `undefined` if the speaker is unknown to this participant. No `data`: captions failed for the whole room. Fires once per transcription session; fires again after transcription is restarted or the user rejoins (including returning from a breakout room) |
 
 #### Interaction Events
 

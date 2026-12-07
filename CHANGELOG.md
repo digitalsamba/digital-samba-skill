@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.13] - 2026-12-07
+
+### Added
+
+- Participant Bans section: `GET /api/v1/bans`, `GET /api/v1/rooms/{room}/bans`, `DELETE /api/v1/bans/{ban}`; bans apply team-wide and only active bans are listed
+- Log and RTC stats exports: `GET /api/v1/sessions/{session}/logs` (zip of per-connection logs), `GET /api/v1/participants/{participant}/logs` (with `level` and `message` filters), `GET /api/v1/participants/{participant}/rtcstats` (after the session ends); shared 30 requests/minute limit
+- Library file objects: `status`, `thumbnail_url` and `preview_url` fields (signed, expiring URLs)
+- SDK 0.0.59: `transcriptionFailed` event (per-speaker `{ type, user }` or no payload for whole-room failure), with a handler example in patterns.md
+
+### Fixed
+
+- `recordingFailed` has no payload; it was documented as `{ error }`
+
 ## [1.2.12] - 2026-12-01
 
 ### Added

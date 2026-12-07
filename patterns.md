@@ -998,9 +998,16 @@ sambaFrame.on('mediaPermissionsFailed', () => {
   console.error('Media permissions denied — user must grant camera/mic access');
 });
 
-// Recording could not be started or was interrupted
-sambaFrame.on('recordingFailed', (e) => {
-  console.error('Recording failed:', e.data);
+// Recording failed (no payload)
+sambaFrame.on('recordingFailed', () => {
+  console.error('Recording failed');
+});
+
+// Live captions failed (once per transcription session)
+sambaFrame.on('transcriptionFailed', (e) => {
+  if (!e.data) console.warn('Captions unavailable for the whole room');
+  else if (e.data.type === 'local') console.warn('Your captions are unavailable');
+  else console.warn('Captions unavailable for', e.data.user?.name ?? 'a participant');
 });
 
 // Debug: log all events during development
@@ -1174,7 +1181,7 @@ async function diagnoseRoomFailure({ url, token, containerId, teamDomain }) {
 
 ### Error Events
 
-The SDK reports runtime problems through three events. Only `appError` carries a code, and
+The SDK reports runtime problems through these events. Only `appError` carries a code, and
 the set of codes is not published — log `e.data.code` and branch on the values you actually
 observe rather than hardcoding a list.
 
@@ -1183,7 +1190,8 @@ observe rather than hardcoding a list.
 | `appError` | `{ code, message }` | Runtime error from the embedded app | Log both fields; `message` is human-readable |
 | `mediaConnectionFailed` | - | Media connection to the server could not be established | Network, firewall, VPN, or restrictive proxy |
 | `mediaPermissionsFailed` | - | Browser denied camera/microphone access | Browser permission prompt, OS privacy settings, iframe `allow` attribute |
-| `recordingFailed` | `{ error }` | Recording could not start or was interrupted | Check the room's `recordings_enabled` setting and the user's role permissions |
+| `recordingFailed` | - | Recording failed due to an unexpected error | Check the room's `recordings_enabled` setting and the user's role permissions |
+| `transcriptionFailed` | `{ type, user }` or none | Live captions failed, for one speaker (`data` present) or the whole room (no `data`) | Fires once per transcription session; restart transcription to retry |
 
 **Setup errors** are raised before any of the above can fire, and are logged to the console
 unless you pass `load({ reportErrors: true })`, which makes them throw. Each has a `name` you

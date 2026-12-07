@@ -1207,6 +1207,17 @@ Export session transcripts as `txt` or `json`.
 | `lang` | string | Alias of `locale`, used when `locale` is not given |
 | `timezone` | string | IANA timezone for times in `txt`/`csv`/`pdf` output (e.g. `Europe/Rome`); defaults to UTC. JSON is always UTC |
 
+### GET /api/v1/sessions/{session}/logs
+Export the client-side logs of every participant connection in the session as a **zip archive**, one file per connection. A participant who reconnects gets a new connection, so each reconnect is a separate file. For debugging connection or media problems.
+
+**Query Parameters**:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `format` | string | Format of the files in the archive: `txt` (default) or `json` |
+| `timezone` | string | IANA timezone for times in `txt` files; defaults to UTC. JSON is always UTC |
+
+> **Rate limit**: the log and RTC stats exports (`/sessions/{session}/logs`, `/participants/{participant}/logs`, `/participants/{participant}/rtcstats`) share a limit of 30 requests per minute.
+
 ### POST /api/v1/sessions/{session}/end
 End the specified live session.
 
@@ -1254,6 +1265,22 @@ Get participant statistics.
 ### GET /api/v1/participants/{participant}/statistics
 Get participant statistics. See [Statistics](#statistics).
 
+### GET /api/v1/participants/{participant}/logs
+Export the client-side logs of one participant connection.
+
+**Query Parameters**:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `format` | string | `txt` (default) or `json` |
+| `timezone` | string | IANA timezone for times in `txt` output; defaults to UTC. JSON is always UTC |
+| `level` | string | Only return log lines of this level |
+| `message` | string | Only return log lines whose message contains every word of this text |
+
+### GET /api/v1/participants/{participant}/rtcstats
+Export the WebRTC statistics dump of one participant connection (gzipped rtcstats format). Available once the session has ended; returns `404` while the session is live.
+
+Both participant exports share the 30 requests/minute limit with the session log export.
+
 ### GET /api/v1/rooms/{room}/participants
 List participants for a single room.
 
@@ -1280,6 +1307,39 @@ Raise a participant's hand on their behalf.
 
 ### POST /api/v1/rooms/{room}/participants/{participant}/lower-hand
 Lower a participant's hand.
+
+---
+
+## Participant Bans
+
+A ban applies to the **whole team**: a banned participant cannot join any room of the team until the ban expires or is removed. There is no endpoint to create a ban; the API lists and lifts them. Only bans still in effect are returned — expired bans are not listed.
+
+### GET /api/v1/bans
+List the team's bans that are still in effect.
+
+### GET /api/v1/rooms/{room}/bans
+List bans still in effect that were made in sessions of the room.
+
+**Query Parameters** (both list endpoints): `limit`, `offset`, `order`, `after` (ban UUID)
+
+**Response**:
+```json
+{
+  "total_count": 1,
+  "data": [{
+    "id": "ban-uuid",
+    "name": "John Doe",
+    "external_id": "user-123",
+    "room_id": "room-uuid",
+    "session_id": "session-uuid",
+    "created_at": "2026-12-01T10:00:00Z",
+    "expires_at": "2026-12-08T10:00:00Z"
+  }]
+}
+```
+
+### DELETE /api/v1/bans/{ban}
+Lift the ban and delete it, so the participant can join again. Returns `204`.
 
 ---
 
@@ -1452,6 +1512,8 @@ Get the library's full folder and file tree in one call.
 
 ### GET /api/v1/libraries/{library}/files
 List files in a library.
+
+File objects (list, get, update, move) include `type`, `size`, `status` (e.g. `completed`), `thumbnail_url` (small thumbnail) and `preview_url` (larger preview image). The image URLs are signed and expire — fetch fresh ones rather than storing them.
 
 ### POST /api/v1/libraries/{library}/files
 Create a library file. Returns upload links for the file content.
