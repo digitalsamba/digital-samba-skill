@@ -14,6 +14,8 @@ tags:
     description: "\n<a target=\"_blank\" href=\"https://docs.digitalsamba.com/dashboard/troubleshooting-sessions/session-details\">Documentation</a>"
   - name: Participants
     description: "\n<a target=\"_blank\" href=\"https://docs.digitalsamba.com/dashboard/troubleshooting-sessions/participant-details\">Documentation</a>"
+  - name: 'Participant bans'
+    description: "\nA ban applies to the whole team: a banned participant cannot join any room of the team\nuntil the ban expires or is removed."
   - name: 'Phone participants'
     description: ''
   - name: Recordings
@@ -718,8 +720,8 @@ paths:
               properties:
                 domain:
                   type: string
-                  description: 'Must contain only letters, numbers, dashes and underscores. Must not be one of docs, api, dev-api, staging-api, you, or dashboard Must be at least 3 characters. Must not be greater than 32 characters.'
-                  example: placeat
+                  description: 'Must contain only letters, numbers, dashes and underscores. Must not be a name reserved for Digital Samba services. Must be at least 3 characters. Must not be greater than 32 characters.'
+                  example: labore
                 default_role:
                   type: string
                   description: 'Select a role to be assigned to participants who join with no token (shared link to public room) or with a token without a role. Role ID or name.'
@@ -973,15 +975,15 @@ paths:
                 custom_logo:
                   type: string
                   description: 'You may add a custom logo to be displayed in rooms and its recordings. Image URL or base64 encoded file source.'
-                  example: est
+                  example: praesentium
                 application_logo:
                   type: string
                   description: 'You may add an application logo to be displayed in rooms join page. Image URL or base64 encoded file source.'
-                  example: sapiente
+                  example: non
                 favicon:
                   type: string
                   description: 'You may add custom favicon to be displayed in rooms. Image URL or base64 encoded file source.'
-                  example: cum
+                  example: facere
                 recording_logo_enabled:
                   type: boolean
                   description: 'When enabled, the logo will be shown in recordings.'
@@ -2404,16 +2406,16 @@ paths:
                     id:
                       type: string
                       description: 'Must be a valid UUID.'
-                      example: dc949cb1-dfdd-33d0-8f93-2b715d8520fc
+                      example: fb7480ea-7884-3b33-bb6c-9708cba5f879
                       nullable: true
                     text:
                       type: string
                       description: 'Must be at least 1 character. Must not be greater than 512 characters.'
-                      example: eyfiqwj
+                      example: jgyhtdahkrflpcwmhbkcvxqa
                     correct:
                       type: boolean
                       description: ''
-                      example: true
+                      example: false
                       nullable: true
                   required:
                     - text
@@ -2685,7 +2687,7 @@ paths:
                 timing_mode:
                   type: string
                   description: ''
-                  example: quiz
+                  example: question
                   enum:
                     - quiz
                     - question
@@ -2693,11 +2695,11 @@ paths:
                 time_limit_seconds:
                   type: integer
                   description: 'Must be at least 1.'
-                  example: 39
+                  example: 43
                 passing_score:
                   type: number
                   description: 'Must be at least 0. Must not be greater than 100.'
-                  example: 19
+                  example: 22
                 questions:
                   type: object
                   description: 'Must be an array of quiz questions.'
@@ -2837,10 +2839,10 @@ paths:
                 example:
                   data:
                     -
-                      id: 933dc9cf-95b5-37bb-ac11-924fbf9e0fe6
-                      description: 'Et culpa.'
-                      topic: 'Et culpa.'
-                      friendly_url: 7WOOLzxNBe9ldCuOfnq7ZS5DjvOaGjXr
+                      id: fb0f048d-a1d6-3579-ba35-73af1d6c7224
+                      description: 'Omnis quia quo et.'
+                      topic: 'Omnis quia quo et.'
+                      friendly_url: qQJbdgI7tQsUwzhHS2cC5YeOZWwL05FT
                       privacy: public
                       max_participants: 100
                       max_broadcasters: 100
@@ -2917,18 +2919,18 @@ paths:
                       consent_message_type: generic
                       recordings_layout_mode: tiled
                       layout_mode_on_join: tiled
-                      room_url: 'https://593b8a66f882fe76720cd308ca7ee013.digitalsamba.com/7WOOLzxNBe9ldCuOfnq7ZS5DjvOaGjXr'
-                      external_id: EXTID491378759
+                      room_url: 'https://cdf2c04b4d05286c4be0cabae328abe5.digitalsamba.com/qQJbdgI7tQsUwzhHS2cC5YeOZWwL05FT'
+                      external_id: EXTID1020156713
                       transcription_auto_start_enabled: true
                       transcription_store_enabled: true
                       captions_language: en
-                      created_at: '2026-11-20T20:01:36Z'
-                      updated_at: '2026-11-20T20:01:36Z'
+                      created_at: '2026-12-04T15:59:09Z'
+                      updated_at: '2026-12-04T15:59:09Z'
                     -
-                      id: 2d03be29-620a-323c-aafb-a1710118f4eb
-                      description: 'Molestiae odit.'
-                      topic: 'Molestiae odit.'
-                      friendly_url: AljMM9F6co27ZUfKDJBV2HSCYFZbW1_P
+                      id: cdac9e20-55a2-3155-bdf2-c41dfbdb7943
+                      description: 'Nobis animi sint.'
+                      topic: 'Nobis animi sint.'
+                      friendly_url: IWkZm71mdiZjjRVlLzQPAhaKjVqRyrhY
                       privacy: public
                       max_participants: 100
                       max_broadcasters: 100
@@ -3005,23 +3007,23 @@ paths:
                       consent_message_type: generic
                       recordings_layout_mode: tiled
                       layout_mode_on_join: tiled
-                      room_url: 'https://6caa6adb9f3938e61c6d883b2c7fc128.digitalsamba.com/AljMM9F6co27ZUfKDJBV2HSCYFZbW1_P'
-                      external_id: EXTID283403365
+                      room_url: 'https://9c8471eb58bfc9f29d5804ea573071d6.digitalsamba.com/IWkZm71mdiZjjRVlLzQPAhaKjVqRyrhY'
+                      external_id: EXTID98773954
                       transcription_auto_start_enabled: true
                       transcription_store_enabled: true
                       captions_language: en
-                      created_at: '2026-11-20T20:01:36Z'
-                      updated_at: '2026-11-20T20:01:36Z'
+                      created_at: '2026-12-04T15:59:09Z'
+                      updated_at: '2026-12-04T15:59:09Z'
                   total_count: '2'
                 properties:
                   data:
                     type: array
                     example:
                       -
-                        id: 933dc9cf-95b5-37bb-ac11-924fbf9e0fe6
-                        description: 'Et culpa.'
-                        topic: 'Et culpa.'
-                        friendly_url: 7WOOLzxNBe9ldCuOfnq7ZS5DjvOaGjXr
+                        id: fb0f048d-a1d6-3579-ba35-73af1d6c7224
+                        description: 'Omnis quia quo et.'
+                        topic: 'Omnis quia quo et.'
+                        friendly_url: qQJbdgI7tQsUwzhHS2cC5YeOZWwL05FT
                         privacy: public
                         max_participants: 100
                         max_broadcasters: 100
@@ -3098,18 +3100,18 @@ paths:
                         consent_message_type: generic
                         recordings_layout_mode: tiled
                         layout_mode_on_join: tiled
-                        room_url: 'https://593b8a66f882fe76720cd308ca7ee013.digitalsamba.com/7WOOLzxNBe9ldCuOfnq7ZS5DjvOaGjXr'
-                        external_id: EXTID491378759
+                        room_url: 'https://cdf2c04b4d05286c4be0cabae328abe5.digitalsamba.com/qQJbdgI7tQsUwzhHS2cC5YeOZWwL05FT'
+                        external_id: EXTID1020156713
                         transcription_auto_start_enabled: true
                         transcription_store_enabled: true
                         captions_language: en
-                        created_at: '2026-11-20T20:01:36Z'
-                        updated_at: '2026-11-20T20:01:36Z'
+                        created_at: '2026-12-04T15:59:09Z'
+                        updated_at: '2026-12-04T15:59:09Z'
                       -
-                        id: 2d03be29-620a-323c-aafb-a1710118f4eb
-                        description: 'Molestiae odit.'
-                        topic: 'Molestiae odit.'
-                        friendly_url: AljMM9F6co27ZUfKDJBV2HSCYFZbW1_P
+                        id: cdac9e20-55a2-3155-bdf2-c41dfbdb7943
+                        description: 'Nobis animi sint.'
+                        topic: 'Nobis animi sint.'
+                        friendly_url: IWkZm71mdiZjjRVlLzQPAhaKjVqRyrhY
                         privacy: public
                         max_participants: 100
                         max_broadcasters: 100
@@ -3186,28 +3188,28 @@ paths:
                         consent_message_type: generic
                         recordings_layout_mode: tiled
                         layout_mode_on_join: tiled
-                        room_url: 'https://6caa6adb9f3938e61c6d883b2c7fc128.digitalsamba.com/AljMM9F6co27ZUfKDJBV2HSCYFZbW1_P'
-                        external_id: EXTID283403365
+                        room_url: 'https://9c8471eb58bfc9f29d5804ea573071d6.digitalsamba.com/IWkZm71mdiZjjRVlLzQPAhaKjVqRyrhY'
+                        external_id: EXTID98773954
                         transcription_auto_start_enabled: true
                         transcription_store_enabled: true
                         captions_language: en
-                        created_at: '2026-11-20T20:01:36Z'
-                        updated_at: '2026-11-20T20:01:36Z'
+                        created_at: '2026-12-04T15:59:09Z'
+                        updated_at: '2026-12-04T15:59:09Z'
                     items:
                       type: object
                       properties:
                         id:
                           type: string
-                          example: 933dc9cf-95b5-37bb-ac11-924fbf9e0fe6
+                          example: fb0f048d-a1d6-3579-ba35-73af1d6c7224
                         description:
                           type: string
-                          example: 'Et culpa.'
+                          example: 'Omnis quia quo et.'
                         topic:
                           type: string
-                          example: 'Et culpa.'
+                          example: 'Omnis quia quo et.'
                         friendly_url:
                           type: string
-                          example: 7WOOLzxNBe9ldCuOfnq7ZS5DjvOaGjXr
+                          example: qQJbdgI7tQsUwzhHS2cC5YeOZWwL05FT
                         privacy:
                           type: string
                           example: public
@@ -3404,10 +3406,10 @@ paths:
                           example: tiled
                         room_url:
                           type: string
-                          example: 'https://593b8a66f882fe76720cd308ca7ee013.digitalsamba.com/7WOOLzxNBe9ldCuOfnq7ZS5DjvOaGjXr'
+                          example: 'https://cdf2c04b4d05286c4be0cabae328abe5.digitalsamba.com/qQJbdgI7tQsUwzhHS2cC5YeOZWwL05FT'
                         external_id:
                           type: string
-                          example: EXTID491378759
+                          example: EXTID1020156713
                         transcription_auto_start_enabled:
                           type: boolean
                           example: true
@@ -3419,10 +3421,10 @@ paths:
                           example: en
                         created_at:
                           type: string
-                          example: '2026-11-20T20:01:36Z'
+                          example: '2026-12-04T15:59:09Z'
                         updated_at:
                           type: string
-                          example: '2026-11-20T20:01:36Z'
+                          example: '2026-12-04T15:59:09Z'
                   total_count:
                     type: string
                     example: '2'
@@ -4220,11 +4222,11 @@ paths:
                 custom_logo:
                   type: string
                   description: 'You may add a custom logo to be displayed in this room and its recordings. Image URL or base64 encoded file source.'
-                  example: occaecati
+                  example: impedit
                 application_logo:
                   type: string
                   description: 'You may add an application logo to be displayed in rooms join page. Image URL or base64 encoded file source.'
-                  example: quia
+                  example: consequuntur
                 virtual_backgrounds_enabled:
                   type: boolean
                   description: 'When enabled, participants on desktop devices will be able to appear on virtual backgrounds.'
@@ -5611,11 +5613,11 @@ paths:
                 custom_logo:
                   type: string
                   description: 'You may add a custom logo to be displayed in this room and its recordings. Image URL or base64 encoded file source.'
-                  example: consequatur
+                  example: eum
                 application_logo:
                   type: string
                   description: 'You may add an application logo to be displayed in rooms join page. Image URL or base64 encoded file source.'
-                  example: voluptatibus
+                  example: illum
                 virtual_backgrounds_enabled:
                   type: boolean
                   description: 'When enabled, participants on desktop devices will be able to appear on virtual backgrounds.'
@@ -6965,6 +6967,51 @@ paths:
         required: true
         schema:
           type: string
+  '/api/v1/sessions/{session}/logs':
+    get:
+      summary: 'Export session logs.'
+      operationId: exportSessionLogs
+      description: "Client-side logs of every participant connection in the session, as a zip archive\nwith one file per connection. A participant who reconnects gets a new connection,\nso each reconnect is a separate file.\nShares a rate limit of 30 requests per minute with the other log and RTC stats exports."
+      parameters:
+        -
+          in: query
+          name: timezone
+          description: 'IANA timezone the times in txt files are shown in. Defaults to UTC. Json output is always UTC. Must be a valid time zone, such as <code>Africa/Accra</code>.'
+          example: Europe/Rome
+          required: false
+          schema:
+            type: string
+            description: 'IANA timezone the times in txt files are shown in. Defaults to UTC. Json output is always UTC. Must be a valid time zone, such as <code>Africa/Accra</code>.'
+            example: Europe/Rome
+        -
+          in: query
+          name: format
+          description: 'Format of the files in the archive (txt or json). Default is txt.'
+          example: json
+          required: false
+          schema:
+            type: string
+            description: 'Format of the files in the archive (txt or json). Default is txt.'
+            example: json
+      responses:
+        200:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'Zip file - Session logs'
+      tags:
+        - Sessions
+    parameters:
+      -
+        in: path
+        name: session
+        description: 'The UUID of the session.'
+        example: a853d608-e6cf-48eb-a3c9-7d089bbc09b0
+        required: true
+        schema:
+          type: string
   /api/v1/participants:
     get:
       summary: 'Get all participants.'
@@ -7785,6 +7832,369 @@ paths:
         required: true
         schema:
           type: string
+  '/api/v1/participants/{participant}/logs':
+    get:
+      summary: 'Export participant logs.'
+      operationId: exportParticipantLogs
+      description: "Client-side logs of one participant connection.\nShares a rate limit of 30 requests per minute with the other log and RTC stats exports."
+      parameters:
+        -
+          in: query
+          name: timezone
+          description: 'IANA timezone the times in txt files are shown in. Defaults to UTC. Json output is always UTC. Must be a valid time zone, such as <code>Africa/Accra</code>.'
+          example: Europe/Rome
+          required: false
+          schema:
+            type: string
+            description: 'IANA timezone the times in txt files are shown in. Defaults to UTC. Json output is always UTC. Must be a valid time zone, such as <code>Africa/Accra</code>.'
+            example: Europe/Rome
+        -
+          in: query
+          name: format
+          description: 'Export format (txt or json). Default is txt.'
+          example: json
+          required: false
+          schema:
+            type: string
+            description: 'Export format (txt or json). Default is txt.'
+            example: json
+        -
+          in: query
+          name: level
+          description: 'Only return log lines of this level.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Only return log lines of this level.'
+            example: null
+        -
+          in: query
+          name: message
+          description: 'Only return log lines whose message contains every word of this text.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'Only return log lines whose message contains every word of this text.'
+            example: null
+      responses:
+        200:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'Text file - Participant logs'
+      tags:
+        - Participants
+    parameters:
+      -
+        in: path
+        name: participant
+        description: 'The UUID of the participant.'
+        example: d70b61f4-c914-48ec-9c3f-97e154279b95
+        required: true
+        schema:
+          type: string
+  '/api/v1/participants/{participant}/rtcstats':
+    get:
+      summary: 'Export participant RTC stats.'
+      operationId: exportParticipantRTCStats
+      description: "The WebRTC statistics dump of one participant connection (gzipped rtcstats format),\navailable once the session has ended. Returns 404 while the session is live.\nShares a rate limit of 30 requests per minute with the log exports."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'Gzip file - RTC stats dump'
+      tags:
+        - Participants
+    parameters:
+      -
+        in: path
+        name: participant
+        description: 'The UUID of the participant.'
+        example: d70b61f4-c914-48ec-9c3f-97e154279b95
+        required: true
+        schema:
+          type: string
+  /api/v1/bans:
+    get:
+      summary: 'Get team bans.'
+      operationId: getTeamBans
+      description: "Bans of the team that are still in effect. Expired bans are not returned.\n\n<small class=\"badge badge-blue\">Paginated</small>"
+      parameters:
+        -
+          in: query
+          name: limit
+          description: 'Limit the number of returned records. Used for pagination. Maximum and default is 100'
+          example: 20
+          required: false
+          schema:
+            type: integer
+            description: 'Limit the number of returned records. Used for pagination. Maximum and default is 100'
+            example: 20
+        -
+          in: query
+          name: offset
+          description: 'The offset of the first item returned in the records collection. Used for pagination.'
+          example: 0
+          required: false
+          schema:
+            type: integer
+            description: 'The offset of the first item returned in the records collection. Used for pagination.'
+            example: 0
+        -
+          in: query
+          name: order
+          description: 'Order of returned records. Default is desc.'
+          example: asc
+          required: false
+          schema:
+            type: string
+            description: 'Order of returned records. Default is desc.'
+            example: asc
+        -
+          in: query
+          name: after
+          description: 'The UUID of the ban after which records will be returned.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'The UUID of the ban after which records will be returned.'
+            example: null
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  total_count: 2
+                  data:
+                    -
+                      id: 0f1c3a5e-2b7d-4c3e-9a51-7d2b8e6f4a10
+                      name: 'John Smith'
+                      external_id: '#123'
+                      room_id: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+                      session_id: a853d608-e6cf-48eb-a3c9-7d089bbc09b0
+                      created_at: '2026-11-20T14:05:12Z'
+                      expires_at: '2026-11-27T14:05:12Z'
+                    -
+                      id: 6b8e2d41-93a7-4f0c-b2e5-1c9d7a3f8e22
+                      name: 'Guest 4'
+                      external_id: null
+                      room_id: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+                      session_id: ce4bba81-d332-426c-8e59-846d9c15d492
+                      created_at: '2026-11-18T09:31:47Z'
+                      expires_at: null
+                properties:
+                  total_count:
+                    type: integer
+                    example: 2
+                  data:
+                    type: array
+                    example:
+                      - id: 0f1c3a5e-2b7d-4c3e-9a51-7d2b8e6f4a10
+                        name: 'John Smith'
+                        external_id: '#123'
+                        room_id: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+                        session_id: a853d608-e6cf-48eb-a3c9-7d089bbc09b0
+                        created_at: '2026-11-20T14:05:12Z'
+                        expires_at: '2026-11-27T14:05:12Z'
+                      - id: 6b8e2d41-93a7-4f0c-b2e5-1c9d7a3f8e22
+                        name: 'Guest 4'
+                        external_id: null
+                        room_id: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+                        session_id: ce4bba81-d332-426c-8e59-846d9c15d492
+                        created_at: '2026-11-18T09:31:47Z'
+                        expires_at: null
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          example: 0f1c3a5e-2b7d-4c3e-9a51-7d2b8e6f4a10
+                        name:
+                          type: string
+                          example: 'John Smith'
+                        external_id:
+                          type: string
+                          example: '#123'
+                        room_id:
+                          type: string
+                          example: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+                        session_id:
+                          type: string
+                          example: a853d608-e6cf-48eb-a3c9-7d089bbc09b0
+                        created_at:
+                          type: string
+                          example: '2026-11-20T14:05:12Z'
+                        expires_at:
+                          type: string
+                          example: '2026-11-27T14:05:12Z'
+      tags:
+        - 'Participant bans'
+  '/api/v1/rooms/{room}/bans':
+    get:
+      summary: 'Get room bans.'
+      operationId: getRoomBans
+      description: "Bans that are still in effect and were made in the sessions of the room.\n\n<small class=\"badge badge-blue\">Paginated</small>"
+      parameters:
+        -
+          in: query
+          name: limit
+          description: 'Limit the number of returned records. Used for pagination. Maximum and default is 100'
+          example: 20
+          required: false
+          schema:
+            type: integer
+            description: 'Limit the number of returned records. Used for pagination. Maximum and default is 100'
+            example: 20
+        -
+          in: query
+          name: offset
+          description: 'The offset of the first item returned in the records collection. Used for pagination.'
+          example: 0
+          required: false
+          schema:
+            type: integer
+            description: 'The offset of the first item returned in the records collection. Used for pagination.'
+            example: 0
+        -
+          in: query
+          name: order
+          description: 'Order of returned records. Default is desc.'
+          example: asc
+          required: false
+          schema:
+            type: string
+            description: 'Order of returned records. Default is desc.'
+            example: asc
+        -
+          in: query
+          name: after
+          description: 'The UUID of the ban after which records will be returned.'
+          example: null
+          required: false
+          schema:
+            type: string
+            description: 'The UUID of the ban after which records will be returned.'
+            example: null
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  total_count: 2
+                  data:
+                    -
+                      id: 0f1c3a5e-2b7d-4c3e-9a51-7d2b8e6f4a10
+                      name: 'John Smith'
+                      external_id: '#123'
+                      room_id: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+                      session_id: a853d608-e6cf-48eb-a3c9-7d089bbc09b0
+                      created_at: '2026-11-20T14:05:12Z'
+                      expires_at: '2026-11-27T14:05:12Z'
+                    -
+                      id: 6b8e2d41-93a7-4f0c-b2e5-1c9d7a3f8e22
+                      name: 'Guest 4'
+                      external_id: null
+                      room_id: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+                      session_id: ce4bba81-d332-426c-8e59-846d9c15d492
+                      created_at: '2026-11-18T09:31:47Z'
+                      expires_at: null
+                properties:
+                  total_count:
+                    type: integer
+                    example: 2
+                  data:
+                    type: array
+                    example:
+                      - id: 0f1c3a5e-2b7d-4c3e-9a51-7d2b8e6f4a10
+                        name: 'John Smith'
+                        external_id: '#123'
+                        room_id: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+                        session_id: a853d608-e6cf-48eb-a3c9-7d089bbc09b0
+                        created_at: '2026-11-20T14:05:12Z'
+                        expires_at: '2026-11-27T14:05:12Z'
+                      - id: 6b8e2d41-93a7-4f0c-b2e5-1c9d7a3f8e22
+                        name: 'Guest 4'
+                        external_id: null
+                        room_id: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+                        session_id: ce4bba81-d332-426c-8e59-846d9c15d492
+                        created_at: '2026-11-18T09:31:47Z'
+                        expires_at: null
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          example: 0f1c3a5e-2b7d-4c3e-9a51-7d2b8e6f4a10
+                        name:
+                          type: string
+                          example: 'John Smith'
+                        external_id:
+                          type: string
+                          example: '#123'
+                        room_id:
+                          type: string
+                          example: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+                        session_id:
+                          type: string
+                          example: a853d608-e6cf-48eb-a3c9-7d089bbc09b0
+                        created_at:
+                          type: string
+                          example: '2026-11-20T14:05:12Z'
+                        expires_at:
+                          type: string
+                          example: '2026-11-27T14:05:12Z'
+      tags:
+        - 'Participant bans'
+    parameters:
+      -
+        in: path
+        name: room
+        description: 'The UUID of the room or room friendly URL.'
+        example: 16719c1b-cc82-4dfe-9f6f-40d9093fa695
+        required: true
+        schema:
+          type: string
+  '/api/v1/bans/{ban}':
+    delete:
+      summary: 'Remove ban.'
+      operationId: removeBan
+      description: 'Lifts the ban and deletes it, so the participant can join again.'
+      parameters: []
+      responses:
+        204:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example: {}
+                properties: {}
+      tags:
+        - 'Participant bans'
+    parameters:
+      -
+        in: path
+        name: ban
+        description: 'The UUID of the ban.'
+        example: 0f1c3a5e-2b7d-4c3e-9a51-7d2b8e6f4a10
+        required: true
+        schema:
+          type: string
   '/api/v1/rooms/{room}/phone-participants/joined':
     post:
       summary: 'Phone participants joined.'
@@ -8154,99 +8564,99 @@ paths:
                 example:
                   data:
                     -
-                      id: d6156f94-40c8-30be-b5b4-bbf5f24090ff
-                      name: 'Optio fugiat dolor.'
+                      id: e577529f-2e76-34e6-a8bb-6eccdbe1d076
+                      name: 'Incidunt aut et.'
                       status: AWAITING_START
-                      room_id: 3b8a88e9-349b-3bb0-8a82-63ca50219d3f
-                      external_room_id: EXTID1857563002
-                      friendly_url: mp8ntRSSbtojv9U_q95CUcThITF5QzlA
+                      room_id: 23851582-ce52-3a3e-95d8-8ef1bf085226
+                      external_room_id: EXTID797264112
+                      friendly_url: aduYSaoeCQP9OieKUFlymwDe75SOt_jK
                       privacy: public
-                      participant_id: 582284f6-aa33-4256-b25a-6ca746b9542b
-                      participant_name: winona55
-                      participant_external_id: EXTID49
-                      created_at: '2026-11-20T20:01:37Z'
-                      updated_at: '2026-11-20T20:01:37Z'
+                      participant_id: 1a4e1f7f-06be-46e9-bc0a-fc6479a91fc4
+                      participant_name: mose80
+                      participant_external_id: EXTID48
+                      created_at: '2026-12-04T15:59:10Z'
+                      updated_at: '2026-12-04T15:59:10Z'
                     -
-                      id: ecf55f86-5fa9-365b-bf6b-001726496321
-                      name: 'Vel eligendi.'
+                      id: fbcd336e-1d6e-3f4b-89df-7078d3c7b41b
+                      name: 'Aut sed quia.'
                       status: AWAITING_START
-                      room_id: 74d9fb89-43cf-39c6-b5c0-309756c4bbfa
-                      external_room_id: EXTID1205196532
-                      friendly_url: '-pZb6q2FX2GBrNs921F9ojTToUTmQRqS'
+                      room_id: 206395d9-cace-3d54-ab5a-157bc4c9ba7d
+                      external_room_id: EXTID1064742338
+                      friendly_url: GGW6j1GiMiQL8mZBprySP5-JQ5uR8M_9
                       privacy: public
-                      participant_id: 1c759767-21ee-40d9-be5c-4a580e4e3cf5
-                      participant_name: leonor.wehner
-                      participant_external_id: EXTID21
-                      created_at: '2026-11-20T20:01:37Z'
-                      updated_at: '2026-11-20T20:01:37Z'
+                      participant_id: 6b3c18b2-e553-4ab8-bd1d-0d7df567f5f5
+                      participant_name: abigayle13
+                      participant_external_id: EXTID41
+                      created_at: '2026-12-04T15:59:10Z'
+                      updated_at: '2026-12-04T15:59:10Z'
                   total_count: '2'
                 properties:
                   data:
                     type: array
                     example:
-                      - id: d6156f94-40c8-30be-b5b4-bbf5f24090ff
-                        name: 'Optio fugiat dolor.'
+                      - id: e577529f-2e76-34e6-a8bb-6eccdbe1d076
+                        name: 'Incidunt aut et.'
                         status: AWAITING_START
-                        room_id: 3b8a88e9-349b-3bb0-8a82-63ca50219d3f
-                        external_room_id: EXTID1857563002
-                        friendly_url: mp8ntRSSbtojv9U_q95CUcThITF5QzlA
+                        room_id: 23851582-ce52-3a3e-95d8-8ef1bf085226
+                        external_room_id: EXTID797264112
+                        friendly_url: aduYSaoeCQP9OieKUFlymwDe75SOt_jK
                         privacy: public
-                        participant_id: 582284f6-aa33-4256-b25a-6ca746b9542b
-                        participant_name: winona55
-                        participant_external_id: EXTID49
-                        created_at: '2026-11-20T20:01:37Z'
-                        updated_at: '2026-11-20T20:01:37Z'
-                      - id: ecf55f86-5fa9-365b-bf6b-001726496321
-                        name: 'Vel eligendi.'
+                        participant_id: 1a4e1f7f-06be-46e9-bc0a-fc6479a91fc4
+                        participant_name: mose80
+                        participant_external_id: EXTID48
+                        created_at: '2026-12-04T15:59:10Z'
+                        updated_at: '2026-12-04T15:59:10Z'
+                      - id: fbcd336e-1d6e-3f4b-89df-7078d3c7b41b
+                        name: 'Aut sed quia.'
                         status: AWAITING_START
-                        room_id: 74d9fb89-43cf-39c6-b5c0-309756c4bbfa
-                        external_room_id: EXTID1205196532
-                        friendly_url: '-pZb6q2FX2GBrNs921F9ojTToUTmQRqS'
+                        room_id: 206395d9-cace-3d54-ab5a-157bc4c9ba7d
+                        external_room_id: EXTID1064742338
+                        friendly_url: GGW6j1GiMiQL8mZBprySP5-JQ5uR8M_9
                         privacy: public
-                        participant_id: 1c759767-21ee-40d9-be5c-4a580e4e3cf5
-                        participant_name: leonor.wehner
-                        participant_external_id: EXTID21
-                        created_at: '2026-11-20T20:01:37Z'
-                        updated_at: '2026-11-20T20:01:37Z'
+                        participant_id: 6b3c18b2-e553-4ab8-bd1d-0d7df567f5f5
+                        participant_name: abigayle13
+                        participant_external_id: EXTID41
+                        created_at: '2026-12-04T15:59:10Z'
+                        updated_at: '2026-12-04T15:59:10Z'
                     items:
                       type: object
                       properties:
                         id:
                           type: string
-                          example: d6156f94-40c8-30be-b5b4-bbf5f24090ff
+                          example: e577529f-2e76-34e6-a8bb-6eccdbe1d076
                         name:
                           type: string
-                          example: 'Optio fugiat dolor.'
+                          example: 'Incidunt aut et.'
                         status:
                           type: string
                           example: AWAITING_START
                         room_id:
                           type: string
-                          example: 3b8a88e9-349b-3bb0-8a82-63ca50219d3f
+                          example: 23851582-ce52-3a3e-95d8-8ef1bf085226
                         external_room_id:
                           type: string
-                          example: EXTID1857563002
+                          example: EXTID797264112
                         friendly_url:
                           type: string
-                          example: mp8ntRSSbtojv9U_q95CUcThITF5QzlA
+                          example: aduYSaoeCQP9OieKUFlymwDe75SOt_jK
                         privacy:
                           type: string
                           example: public
                         participant_id:
                           type: string
-                          example: 582284f6-aa33-4256-b25a-6ca746b9542b
+                          example: 1a4e1f7f-06be-46e9-bc0a-fc6479a91fc4
                         participant_name:
                           type: string
-                          example: winona55
+                          example: mose80
                         participant_external_id:
                           type: string
-                          example: EXTID49
+                          example: EXTID48
                         created_at:
                           type: string
-                          example: '2026-11-20T20:01:37Z'
+                          example: '2026-12-04T15:59:10Z'
                         updated_at:
                           type: string
-                          example: '2026-11-20T20:01:37Z'
+                          example: '2026-12-04T15:59:10Z'
                   total_count:
                     type: string
                     example: '2'
@@ -8318,99 +8728,99 @@ paths:
                 example:
                   data:
                     -
-                      id: 784b4bce-f6dd-3694-93bc-74d02db29a73
-                      name: Architecto.
+                      id: f928efbd-ca65-30d4-92f2-5af993b38a9d
+                      name: Doloribus.
                       status: AWAITING_START
-                      room_id: 9cfe1e10-e85f-3a25-a315-3eb144978ccb
-                      external_room_id: EXTID1949725851
-                      friendly_url: FAcJwthtV0T-EjrhcNri4EfHeqQ5K9FZ
+                      room_id: 792710a4-3c08-3511-b08d-1fd6a9b0c745
+                      external_room_id: EXTID116170519
+                      friendly_url: wJkPKV7J-Y8YPss97E9PwsDITAlkJdx0
                       privacy: public
-                      participant_id: f01dcd6e-aa38-483a-8736-cb0c6c6ef1f8
-                      participant_name: nathanial29
-                      participant_external_id: EXTID39
-                      created_at: '2026-11-20T20:01:38Z'
-                      updated_at: '2026-11-20T20:01:38Z'
+                      participant_id: b595b0ca-3b74-48cc-a2b6-1442aa30c79d
+                      participant_name: lkozey
+                      participant_external_id: EXTID13
+                      created_at: '2026-12-04T15:59:11Z'
+                      updated_at: '2026-12-04T15:59:11Z'
                     -
-                      id: c19b7347-a9ea-3c79-8d76-fa0e8cbe4c59
-                      name: 'Sunt unde deleniti.'
+                      id: e2d353ec-9c61-3088-a13b-71b207ba49e1
+                      name: 'Sint cum voluptatem.'
                       status: AWAITING_START
-                      room_id: aceb2e0f-b9de-381f-ae5e-771487a7c73c
-                      external_room_id: EXTID1034877379
-                      friendly_url: _Yrq0reuhwCMnPHJjfz8nPOeCqgN3krE
+                      room_id: 718a275b-3b1f-3cd4-b422-9732cb6bea88
+                      external_room_id: EXTID678710930
+                      friendly_url: RDOT66l-HVi45pEnbuH7Z_sLtkcAhX9G
                       privacy: public
-                      participant_id: c160857e-fddc-480b-9f12-bf27c0261194
-                      participant_name: chance.mckenzie
-                      participant_external_id: EXTID40
-                      created_at: '2026-11-20T20:01:38Z'
-                      updated_at: '2026-11-20T20:01:38Z'
+                      participant_id: df1a59af-75c1-4a00-9735-382e401ff77e
+                      participant_name: lowe.tremayne
+                      participant_external_id: EXTID99
+                      created_at: '2026-12-04T15:59:11Z'
+                      updated_at: '2026-12-04T15:59:11Z'
                   total_count: '2'
                 properties:
                   data:
                     type: array
                     example:
-                      - id: 784b4bce-f6dd-3694-93bc-74d02db29a73
-                        name: Architecto.
+                      - id: f928efbd-ca65-30d4-92f2-5af993b38a9d
+                        name: Doloribus.
                         status: AWAITING_START
-                        room_id: 9cfe1e10-e85f-3a25-a315-3eb144978ccb
-                        external_room_id: EXTID1949725851
-                        friendly_url: FAcJwthtV0T-EjrhcNri4EfHeqQ5K9FZ
+                        room_id: 792710a4-3c08-3511-b08d-1fd6a9b0c745
+                        external_room_id: EXTID116170519
+                        friendly_url: wJkPKV7J-Y8YPss97E9PwsDITAlkJdx0
                         privacy: public
-                        participant_id: f01dcd6e-aa38-483a-8736-cb0c6c6ef1f8
-                        participant_name: nathanial29
-                        participant_external_id: EXTID39
-                        created_at: '2026-11-20T20:01:38Z'
-                        updated_at: '2026-11-20T20:01:38Z'
-                      - id: c19b7347-a9ea-3c79-8d76-fa0e8cbe4c59
-                        name: 'Sunt unde deleniti.'
+                        participant_id: b595b0ca-3b74-48cc-a2b6-1442aa30c79d
+                        participant_name: lkozey
+                        participant_external_id: EXTID13
+                        created_at: '2026-12-04T15:59:11Z'
+                        updated_at: '2026-12-04T15:59:11Z'
+                      - id: e2d353ec-9c61-3088-a13b-71b207ba49e1
+                        name: 'Sint cum voluptatem.'
                         status: AWAITING_START
-                        room_id: aceb2e0f-b9de-381f-ae5e-771487a7c73c
-                        external_room_id: EXTID1034877379
-                        friendly_url: _Yrq0reuhwCMnPHJjfz8nPOeCqgN3krE
+                        room_id: 718a275b-3b1f-3cd4-b422-9732cb6bea88
+                        external_room_id: EXTID678710930
+                        friendly_url: RDOT66l-HVi45pEnbuH7Z_sLtkcAhX9G
                         privacy: public
-                        participant_id: c160857e-fddc-480b-9f12-bf27c0261194
-                        participant_name: chance.mckenzie
-                        participant_external_id: EXTID40
-                        created_at: '2026-11-20T20:01:38Z'
-                        updated_at: '2026-11-20T20:01:38Z'
+                        participant_id: df1a59af-75c1-4a00-9735-382e401ff77e
+                        participant_name: lowe.tremayne
+                        participant_external_id: EXTID99
+                        created_at: '2026-12-04T15:59:11Z'
+                        updated_at: '2026-12-04T15:59:11Z'
                     items:
                       type: object
                       properties:
                         id:
                           type: string
-                          example: 784b4bce-f6dd-3694-93bc-74d02db29a73
+                          example: f928efbd-ca65-30d4-92f2-5af993b38a9d
                         name:
                           type: string
-                          example: Architecto.
+                          example: Doloribus.
                         status:
                           type: string
                           example: AWAITING_START
                         room_id:
                           type: string
-                          example: 9cfe1e10-e85f-3a25-a315-3eb144978ccb
+                          example: 792710a4-3c08-3511-b08d-1fd6a9b0c745
                         external_room_id:
                           type: string
-                          example: EXTID1949725851
+                          example: EXTID116170519
                         friendly_url:
                           type: string
-                          example: FAcJwthtV0T-EjrhcNri4EfHeqQ5K9FZ
+                          example: wJkPKV7J-Y8YPss97E9PwsDITAlkJdx0
                         privacy:
                           type: string
                           example: public
                         participant_id:
                           type: string
-                          example: f01dcd6e-aa38-483a-8736-cb0c6c6ef1f8
+                          example: b595b0ca-3b74-48cc-a2b6-1442aa30c79d
                         participant_name:
                           type: string
-                          example: nathanial29
+                          example: lkozey
                         participant_external_id:
                           type: string
-                          example: EXTID39
+                          example: EXTID13
                         created_at:
                           type: string
-                          example: '2026-11-20T20:01:38Z'
+                          example: '2026-12-04T15:59:11Z'
                         updated_at:
                           type: string
-                          example: '2026-11-20T20:01:38Z'
+                          example: '2026-12-04T15:59:11Z'
                   total_count:
                     type: string
                     example: '2'
@@ -8430,28 +8840,28 @@ paths:
               schema:
                 type: object
                 example:
-                  id: e1d77ea9-8d13-3086-8fc4-06a8418ca58e
-                  name: 'Est sapiente.'
+                  id: cb1cb677-bb1d-3c62-847b-815a24fba4cf
+                  name: 'Alias beatae quidem.'
                   duration: 0
                   status: AWAITING_START
-                  room_id: eda9082e-1c37-3308-92fd-c058c83be042
-                  external_room_id: EXTID614054405
-                  friendly_url: POK3Lk_YtKe5OfAAp4q79IPyqmgBJy63
+                  room_id: 2f805da4-4fa6-3fb5-bd9e-5e0ffb98b846
+                  external_room_id: EXTID179257389
+                  friendly_url: KAgCHsGLXFW13vzQQ4OpdrtlhyqqlG_N
                   room_is_deleted: false
                   privacy: public
                   session_id: null
-                  participant_id: 63c252ce-8684-4dd9-8a88-ad775079b4e9
-                  participant_name: gottlieb.laron
-                  participant_external_id: EXTID54
-                  created_at: '2026-11-20T20:01:39Z'
-                  updated_at: '2026-11-20T20:01:39Z'
+                  participant_id: 37eef1e3-94f6-4e9f-8069-73b18c96decb
+                  participant_name: fwunsch
+                  participant_external_id: EXTID59
+                  created_at: '2026-12-04T15:59:11Z'
+                  updated_at: '2026-12-04T15:59:11Z'
                 properties:
                   id:
                     type: string
-                    example: e1d77ea9-8d13-3086-8fc4-06a8418ca58e
+                    example: cb1cb677-bb1d-3c62-847b-815a24fba4cf
                   name:
                     type: string
-                    example: 'Est sapiente.'
+                    example: 'Alias beatae quidem.'
                   duration:
                     type: integer
                     example: 0
@@ -8460,13 +8870,13 @@ paths:
                     example: AWAITING_START
                   room_id:
                     type: string
-                    example: eda9082e-1c37-3308-92fd-c058c83be042
+                    example: 2f805da4-4fa6-3fb5-bd9e-5e0ffb98b846
                   external_room_id:
                     type: string
-                    example: EXTID614054405
+                    example: EXTID179257389
                   friendly_url:
                     type: string
-                    example: POK3Lk_YtKe5OfAAp4q79IPyqmgBJy63
+                    example: KAgCHsGLXFW13vzQQ4OpdrtlhyqqlG_N
                   room_is_deleted:
                     type: boolean
                     example: false
@@ -8479,19 +8889,19 @@ paths:
                     nullable: true
                   participant_id:
                     type: string
-                    example: 63c252ce-8684-4dd9-8a88-ad775079b4e9
+                    example: 37eef1e3-94f6-4e9f-8069-73b18c96decb
                   participant_name:
                     type: string
-                    example: gottlieb.laron
+                    example: fwunsch
                   participant_external_id:
                     type: string
-                    example: EXTID54
+                    example: EXTID59
                   created_at:
                     type: string
-                    example: '2026-11-20T20:01:39Z'
+                    example: '2026-12-04T15:59:11Z'
                   updated_at:
                     type: string
-                    example: '2026-11-20T20:01:39Z'
+                    example: '2026-12-04T15:59:11Z'
       tags:
         - Recordings
     delete:
@@ -10638,7 +11048,7 @@ paths:
         in: path
         name: libraryFolder
         description: ''
-        example: sit
+        example: laudantium
         required: true
         schema:
           type: string
@@ -10710,7 +11120,7 @@ paths:
         in: path
         name: libraryFolder
         description: ''
-        example: at
+        example: qui
         required: true
         schema:
           type: string
@@ -10793,6 +11203,15 @@ paths:
                     size:
                       type: integer
                       example: 6950
+                    status:
+                      type: string
+                      example: completed
+                    thumbnail_url:
+                      type: string
+                      example: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.36.png?h=vV2kQx9LmB3nTzR7cY1wJg&expires=1721296019'
+                    preview_url:
+                      type: string
+                      example: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.264.png?h=Hq8sPz2WnK5dLmX9rT4vYb&expires=1721296019'
                     created_at:
                       type: string
                       example: '2024-07-17T09:46:59Z'
@@ -10803,13 +11222,17 @@ paths:
                     name: photo.png
                     type: image
                     size: 6950
+                    status: completed
+                    thumbnail_url: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.36.png?h=vV2kQx9LmB3nTzR7cY1wJg&expires=1721296019'
+                    preview_url: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.264.png?h=Hq8sPz2WnK5dLmX9rT4vYb&expires=1721296019'
                     created_at: '2024-07-17T09:46:59Z'
                   -
                     id: 580d7470-c9ad-4b27-ba79-ebd7cecbf6d9
                     folder_id: f696e700-d5b5-4b9c-a725-823fe69f8ca2
-                    name: image.png
+                    name: logo.svg
                     type: image
                     size: 68095
+                    status: completed
                     created_at: '2024-07-17T09:48:35Z'
       tags:
         - Libraries
@@ -10897,6 +11320,8 @@ paths:
                   type: image
                   size: 6950
                   status: completed
+                  thumbnail_url: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.36.png?h=vV2kQx9LmB3nTzR7cY1wJg&expires=1721296019'
+                  preview_url: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.264.png?h=Hq8sPz2WnK5dLmX9rT4vYb&expires=1721296019'
                   created_at: '2024-07-17T09:46:59Z'
                 properties:
                   id:
@@ -10917,6 +11342,12 @@ paths:
                   status:
                     type: string
                     example: completed
+                  thumbnail_url:
+                    type: string
+                    example: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.36.png?h=vV2kQx9LmB3nTzR7cY1wJg&expires=1721296019'
+                  preview_url:
+                    type: string
+                    example: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.264.png?h=Hq8sPz2WnK5dLmX9rT4vYb&expires=1721296019'
                   created_at:
                     type: string
                     example: '2024-07-17T09:46:59Z'
@@ -10941,6 +11372,8 @@ paths:
                   type: image
                   size: 6950
                   status: completed
+                  thumbnail_url: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.36.png?h=vV2kQx9LmB3nTzR7cY1wJg&expires=1721296019'
+                  preview_url: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.264.png?h=Hq8sPz2WnK5dLmX9rT4vYb&expires=1721296019'
                   created_at: '2024-07-17T09:46:59Z'
                 properties:
                   id:
@@ -10961,6 +11394,12 @@ paths:
                   status:
                     type: string
                     example: completed
+                  thumbnail_url:
+                    type: string
+                    example: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.36.png?h=vV2kQx9LmB3nTzR7cY1wJg&expires=1721296019'
+                  preview_url:
+                    type: string
+                    example: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.264.png?h=Hq8sPz2WnK5dLmX9rT4vYb&expires=1721296019'
                   created_at:
                     type: string
                     example: '2024-07-17T09:46:59Z'
@@ -11010,7 +11449,7 @@ paths:
         in: path
         name: libraryFile
         description: ''
-        example: aut
+        example: molestiae
         required: true
         schema:
           type: string
@@ -11090,7 +11529,7 @@ paths:
         in: path
         name: libraryFile
         description: ''
-        example: non
+        example: incidunt
         required: true
         schema:
           type: string
@@ -11272,6 +11711,8 @@ paths:
                   type: image
                   size: 6950
                   status: completed
+                  thumbnail_url: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.36.png?h=vV2kQx9LmB3nTzR7cY1wJg&expires=1721296019'
+                  preview_url: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.264.png?h=Hq8sPz2WnK5dLmX9rT4vYb&expires=1721296019'
                   created_at: '2024-07-17T09:46:59Z'
                 properties:
                   id:
@@ -11292,6 +11733,12 @@ paths:
                   status:
                     type: string
                     example: completed
+                  thumbnail_url:
+                    type: string
+                    example: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.36.png?h=vV2kQx9LmB3nTzR7cY1wJg&expires=1721296019'
+                  preview_url:
+                    type: string
+                    example: 'https://storage.digitalsamba.com/library-files/16719c1b-cc82-4dfe-9f6f-40d9093fa695/R4sKj3Vb9QhZpXw2LmT7aNcY6eUoDiFg1Hs8Bq0E-thumbnail.264.png?h=Hq8sPz2WnK5dLmX9rT4vYb&expires=1721296019'
                   created_at:
                     type: string
                     example: '2024-07-17T09:46:59Z'
@@ -11324,7 +11771,7 @@ paths:
         in: path
         name: libraryFile
         description: ''
-        example: ad
+        example: quia
         required: true
         schema:
           type: string
@@ -11708,16 +12155,16 @@ paths:
                     id:
                       type: string
                       description: 'Must be a valid UUID.'
-                      example: 5e50baa0-4bba-3342-809e-6f9c2aa83a7c
+                      example: 58ad6475-512f-3466-af4e-c39213161cfc
                       nullable: true
                     text:
                       type: string
                       description: 'Must be at least 1 character. Must not be greater than 512 characters.'
-                      example: ce
+                      example: noykcndbzzngi
                     correct:
                       type: boolean
                       description: ''
-                      example: true
+                      example: false
                       nullable: true
                   required:
                     - text
@@ -12411,7 +12858,7 @@ paths:
                 time_limit_seconds:
                   type: integer
                   description: 'Must be at least 1.'
-                  example: 73
+                  example: 71
                 passing_score:
                   type: number
                   description: 'Must be at least 0. Must not be greater than 100.'
@@ -14904,57 +15351,57 @@ paths:
                 example:
                   data:
                     -
-                      id: de7f377c-4b25-4f8e-b18d-2e9c9f95779b
-                      endpoint: 'http://www.shanahan.com/non-accusantium-deleniti-impedit-et-voluptatum'
-                      authorization_header: 33c43898165207a724e32674d69f5304
-                      name: 'My webhook 8'
-                      created_at: '2026-11-20T20:01:39Z'
-                      updated_at: '2026-11-20T20:01:39Z'
-                    -
-                      id: 7c33ad9b-29e0-4830-bc70-ca34cc8e3616
-                      endpoint: 'http://www.parker.biz/voluptatem-non-voluptatem-quia-molestiae-et'
-                      authorization_header: 9df04a6f33d5b0e5c144b3421ff0c9d6
+                      id: 965191bc-0e17-4895-81a3-0fdc5eb72d05
+                      endpoint: 'https://www.kris.com/maiores-consequatur-vel-et-dolorum'
+                      authorization_header: 49cf18c763aa8b7d2ee69737bcf099ec
                       name: 'My webhook 1'
-                      created_at: '2026-11-20T20:01:40Z'
-                      updated_at: '2026-11-20T20:01:40Z'
+                      created_at: '2026-12-04T15:59:12Z'
+                      updated_at: '2026-12-04T15:59:12Z'
+                    -
+                      id: 2021dc1a-a9d7-47f9-949c-e539976f0f68
+                      endpoint: 'http://osinski.com/'
+                      authorization_header: 713b1096add134340d054516b5f07e08
+                      name: 'My webhook 3'
+                      created_at: '2026-12-04T15:59:12Z'
+                      updated_at: '2026-12-04T15:59:12Z'
                   total_count: '2'
                 properties:
                   data:
                     type: array
                     example:
-                      - id: de7f377c-4b25-4f8e-b18d-2e9c9f95779b
-                        endpoint: 'http://www.shanahan.com/non-accusantium-deleniti-impedit-et-voluptatum'
-                        authorization_header: 33c43898165207a724e32674d69f5304
-                        name: 'My webhook 8'
-                        created_at: '2026-11-20T20:01:39Z'
-                        updated_at: '2026-11-20T20:01:39Z'
-                      - id: 7c33ad9b-29e0-4830-bc70-ca34cc8e3616
-                        endpoint: 'http://www.parker.biz/voluptatem-non-voluptatem-quia-molestiae-et'
-                        authorization_header: 9df04a6f33d5b0e5c144b3421ff0c9d6
+                      - id: 965191bc-0e17-4895-81a3-0fdc5eb72d05
+                        endpoint: 'https://www.kris.com/maiores-consequatur-vel-et-dolorum'
+                        authorization_header: 49cf18c763aa8b7d2ee69737bcf099ec
                         name: 'My webhook 1'
-                        created_at: '2026-11-20T20:01:40Z'
-                        updated_at: '2026-11-20T20:01:40Z'
+                        created_at: '2026-12-04T15:59:12Z'
+                        updated_at: '2026-12-04T15:59:12Z'
+                      - id: 2021dc1a-a9d7-47f9-949c-e539976f0f68
+                        endpoint: 'http://osinski.com/'
+                        authorization_header: 713b1096add134340d054516b5f07e08
+                        name: 'My webhook 3'
+                        created_at: '2026-12-04T15:59:12Z'
+                        updated_at: '2026-12-04T15:59:12Z'
                     items:
                       type: object
                       properties:
                         id:
                           type: string
-                          example: de7f377c-4b25-4f8e-b18d-2e9c9f95779b
+                          example: 965191bc-0e17-4895-81a3-0fdc5eb72d05
                         endpoint:
                           type: string
-                          example: 'http://www.shanahan.com/non-accusantium-deleniti-impedit-et-voluptatum'
+                          example: 'https://www.kris.com/maiores-consequatur-vel-et-dolorum'
                         authorization_header:
                           type: string
-                          example: 33c43898165207a724e32674d69f5304
+                          example: 49cf18c763aa8b7d2ee69737bcf099ec
                         name:
                           type: string
-                          example: 'My webhook 8'
+                          example: 'My webhook 1'
                         created_at:
                           type: string
-                          example: '2026-11-20T20:01:39Z'
+                          example: '2026-12-04T15:59:12Z'
                         updated_at:
                           type: string
-                          example: '2026-11-20T20:01:39Z'
+                          example: '2026-12-04T15:59:12Z'
                   total_count:
                     type: string
                     example: '2'
@@ -14973,39 +15420,39 @@ paths:
               schema:
                 type: object
                 example:
-                  id: 347bef81-0d04-40f6-9146-e21edbe68cb9
-                  endpoint: 'http://stoltenberg.com/et-dolor-ipsam-explicabo-nam-quos-alias-laboriosam.html'
-                  authorization_header: ce5f9b342a3b30f7faff22dcad00682d
-                  name: 'My webhook 6'
+                  id: ceba88f5-11c8-430f-95e3-7105e6e1067f
+                  endpoint: 'http://www.cole.com/impedit-error-dolor-voluptatem'
+                  authorization_header: 5383176a4d18094e1389afdcd8b2e31b
+                  name: 'My webhook 7'
                   events:
-                    - participant_adipisci
-                  created_at: '2026-11-20T20:01:40Z'
-                  updated_at: '2026-11-20T20:01:40Z'
+                    - participant_dolorum
+                  created_at: '2026-12-04T15:59:12Z'
+                  updated_at: '2026-12-04T15:59:12Z'
                 properties:
                   id:
                     type: string
-                    example: 347bef81-0d04-40f6-9146-e21edbe68cb9
+                    example: ceba88f5-11c8-430f-95e3-7105e6e1067f
                   endpoint:
                     type: string
-                    example: 'http://stoltenberg.com/et-dolor-ipsam-explicabo-nam-quos-alias-laboriosam.html'
+                    example: 'http://www.cole.com/impedit-error-dolor-voluptatem'
                   authorization_header:
                     type: string
-                    example: ce5f9b342a3b30f7faff22dcad00682d
+                    example: 5383176a4d18094e1389afdcd8b2e31b
                   name:
                     type: string
-                    example: 'My webhook 6'
+                    example: 'My webhook 7'
                   events:
                     type: array
                     example:
-                      - participant_adipisci
+                      - participant_dolorum
                     items:
                       type: string
                   created_at:
                     type: string
-                    example: '2026-11-20T20:01:40Z'
+                    example: '2026-12-04T15:59:12Z'
                   updated_at:
                     type: string
-                    example: '2026-11-20T20:01:40Z'
+                    example: '2026-12-04T15:59:12Z'
       tags:
         - Webhooks
       requestBody:
@@ -15053,39 +15500,39 @@ paths:
               schema:
                 type: object
                 example:
-                  id: f92b35fe-44dd-4ea7-a167-8033ad88ea26
-                  endpoint: 'http://www.carter.com/eum-voluptatem-consequuntur-repellendus'
-                  authorization_header: b14d93bf9ad4af1b74d64100df68cb58
-                  name: 'My webhook 2'
+                  id: d523087d-3587-4a4a-b811-ca319abe8d47
+                  endpoint: 'https://www.koepp.com/eum-laborum-et-ut-nam'
+                  authorization_header: aa38c40c84b76892ccb4cc8ab2aef40a
+                  name: 'My webhook 6'
                   events:
-                    - participant_ipsam
-                  created_at: '2026-11-20T20:01:40Z'
-                  updated_at: '2026-11-20T20:01:40Z'
+                    - participant_amet
+                  created_at: '2026-12-04T15:59:12Z'
+                  updated_at: '2026-12-04T15:59:12Z'
                 properties:
                   id:
                     type: string
-                    example: f92b35fe-44dd-4ea7-a167-8033ad88ea26
+                    example: d523087d-3587-4a4a-b811-ca319abe8d47
                   endpoint:
                     type: string
-                    example: 'http://www.carter.com/eum-voluptatem-consequuntur-repellendus'
+                    example: 'https://www.koepp.com/eum-laborum-et-ut-nam'
                   authorization_header:
                     type: string
-                    example: b14d93bf9ad4af1b74d64100df68cb58
+                    example: aa38c40c84b76892ccb4cc8ab2aef40a
                   name:
                     type: string
-                    example: 'My webhook 2'
+                    example: 'My webhook 6'
                   events:
                     type: array
                     example:
-                      - participant_ipsam
+                      - participant_amet
                     items:
                       type: string
                   created_at:
                     type: string
-                    example: '2026-11-20T20:01:40Z'
+                    example: '2026-12-04T15:59:12Z'
                   updated_at:
                     type: string
-                    example: '2026-11-20T20:01:40Z'
+                    example: '2026-12-04T15:59:12Z'
       tags:
         - Webhooks
     patch:
@@ -15101,39 +15548,39 @@ paths:
               schema:
                 type: object
                 example:
-                  id: a010d922-826d-40c8-a3d9-b355a09bce81
-                  endpoint: 'http://www.kuhlman.org/sunt-est-unde-quia-velit-qui-nulla-dolor-sint.html'
-                  authorization_header: b92994efc8ea3500209e427af60db549
-                  name: 'My webhook 0'
+                  id: 205cb62c-50aa-458e-8d4a-7d72a6f7794f
+                  endpoint: 'http://lockman.com/qui-molestiae-laborum-adipisci-laborum-nisi-aut'
+                  authorization_header: 45f4e1654ffdf6a4ac5bc610a734b040
+                  name: 'My webhook 2'
                   events:
-                    - participant_cumque
-                  created_at: '2026-11-20T20:01:40Z'
-                  updated_at: '2026-11-20T20:01:40Z'
+                    - participant_adipisci
+                  created_at: '2026-12-04T15:59:12Z'
+                  updated_at: '2026-12-04T15:59:12Z'
                 properties:
                   id:
                     type: string
-                    example: a010d922-826d-40c8-a3d9-b355a09bce81
+                    example: 205cb62c-50aa-458e-8d4a-7d72a6f7794f
                   endpoint:
                     type: string
-                    example: 'http://www.kuhlman.org/sunt-est-unde-quia-velit-qui-nulla-dolor-sint.html'
+                    example: 'http://lockman.com/qui-molestiae-laborum-adipisci-laborum-nisi-aut'
                   authorization_header:
                     type: string
-                    example: b92994efc8ea3500209e427af60db549
+                    example: 45f4e1654ffdf6a4ac5bc610a734b040
                   name:
                     type: string
-                    example: 'My webhook 0'
+                    example: 'My webhook 2'
                   events:
                     type: array
                     example:
-                      - participant_cumque
+                      - participant_adipisci
                     items:
                       type: string
                   created_at:
                     type: string
-                    example: '2026-11-20T20:01:40Z'
+                    example: '2026-12-04T15:59:12Z'
                   updated_at:
                     type: string
-                    example: '2026-11-20T20:01:40Z'
+                    example: '2026-12-04T15:59:12Z'
       tags:
         - Webhooks
       requestBody:
@@ -15205,10 +15652,10 @@ paths:
                 type: object
                 example:
                   data:
-                    id: 8be13bd9-503f-33f4-bd3b-054a84bb1135
-                    email: hosinski@example.net
-                    created_at: '2026-11-20T20:01:39Z'
-                    updated_at: '2026-11-20T20:01:39Z'
+                    id: 6eb6e560-fad8-32ff-bdc6-14b10c6b1912
+                    email: kyler61@example.net
+                    created_at: '2026-12-04T15:59:11Z'
+                    updated_at: '2026-12-04T15:59:11Z'
                   total_count: '2'
                 properties:
                   data:
@@ -15216,16 +15663,16 @@ paths:
                     properties:
                       id:
                         type: string
-                        example: 8be13bd9-503f-33f4-bd3b-054a84bb1135
+                        example: 6eb6e560-fad8-32ff-bdc6-14b10c6b1912
                       email:
                         type: string
-                        example: hosinski@example.net
+                        example: kyler61@example.net
                       created_at:
                         type: string
-                        example: '2026-11-20T20:01:39Z'
+                        example: '2026-12-04T15:59:11Z'
                       updated_at:
                         type: string
-                        example: '2026-11-20T20:01:39Z'
+                        example: '2026-12-04T15:59:11Z'
                   total_count:
                     type: string
                     example: '2'
@@ -15244,23 +15691,23 @@ paths:
               schema:
                 type: object
                 example:
-                  id: a4248fce-4ad9-3b01-982d-ecca55228c83
-                  email: tlind@example.com
-                  created_at: '2026-11-20T20:01:39Z'
-                  updated_at: '2026-11-20T20:01:39Z'
+                  id: 958be5e9-fd8b-3471-acbb-7bcbafb961c9
+                  email: ocie03@example.net
+                  created_at: '2026-12-04T15:59:11Z'
+                  updated_at: '2026-12-04T15:59:11Z'
                 properties:
                   id:
                     type: string
-                    example: a4248fce-4ad9-3b01-982d-ecca55228c83
+                    example: 958be5e9-fd8b-3471-acbb-7bcbafb961c9
                   email:
                     type: string
-                    example: tlind@example.com
+                    example: ocie03@example.net
                   created_at:
                     type: string
-                    example: '2026-11-20T20:01:39Z'
+                    example: '2026-12-04T15:59:11Z'
                   updated_at:
                     type: string
-                    example: '2026-11-20T20:01:39Z'
+                    example: '2026-12-04T15:59:11Z'
       tags:
         - 'Alert recipients'
       requestBody:
@@ -15290,23 +15737,23 @@ paths:
               schema:
                 type: object
                 example:
-                  id: 04b6b38d-0d66-3045-a022-e17f603802b6
-                  email: asa25@example.com
-                  created_at: '2026-11-20T20:01:39Z'
-                  updated_at: '2026-11-20T20:01:39Z'
+                  id: c981d0a8-68ba-3e5f-a37b-26c7a1629dca
+                  email: veum.teagan@example.net
+                  created_at: '2026-12-04T15:59:12Z'
+                  updated_at: '2026-12-04T15:59:12Z'
                 properties:
                   id:
                     type: string
-                    example: 04b6b38d-0d66-3045-a022-e17f603802b6
+                    example: c981d0a8-68ba-3e5f-a37b-26c7a1629dca
                   email:
                     type: string
-                    example: asa25@example.com
+                    example: veum.teagan@example.net
                   created_at:
                     type: string
-                    example: '2026-11-20T20:01:39Z'
+                    example: '2026-12-04T15:59:12Z'
                   updated_at:
                     type: string
-                    example: '2026-11-20T20:01:39Z'
+                    example: '2026-12-04T15:59:12Z'
       tags:
         - 'Alert recipients'
       requestBody:
