@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.14] - 2026-12-21
+
+### Changed
+
+- SDK reference version bumped to 0.0.60, which has no public API changes. It fixes the connect handshake: frame-event listeners, UI callbacks and tile actions registered between iframe load and `connected` are no longer dropped, and the instance is already marked connected when `connected` and `'*'` handlers run
+- `removeFrameEventListener()`: documented that the iframe listener stays attached until the last handler for that event and target is removed (before 0.0.60, removing one handler detached them all)
+
 ## [1.2.13] - 2026-12-07
 
 ### Added

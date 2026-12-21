@@ -1,7 +1,7 @@
 # Digital Samba Embedded SDK Reference
 
 **Package**: `@digitalsamba/embedded-sdk`
-**Version**: 0.0.59
+**Version**: 0.0.60
 **License**: BSD-2-Clause
 
 ## Installation
@@ -857,6 +857,8 @@ sambaFrame.removeFrameEventListener('keyup', 'window', keyHandler);
 
 **Targets:** `'window'` or `'document'`
 
+Several handlers can share one event and target. Removing one keeps the iframe listener alive until the last handler for that event and target is removed. Before SDK 0.0.60, removing any one handler detached the iframe listener for all of them.
+
 ### Runtime Branding
 
 Change room appearance without reloading.
@@ -924,4 +926,4 @@ sambaFrame.load();
 
 `userJoined` also works in practice, since it arrives after the connection is established — but note it fires for remote participants too, so `once()` may resolve on someone else's arrival if you are not the first to join. `roomJoined` is the more precise signal.
 
-Exceptions that are safe to call before connecting: `on()`/`once()`/`off()`, and the queued registrations `addFrameEventListener()`, `addUICallback()`, and `addTileAction()` — these buffer and are replayed on connect.
+Exceptions that are safe to call before connecting: `on()`/`once()`/`off()`, and the queued registrations `addFrameEventListener()`, `addUICallback()`, and `addTileAction()` — these buffer and are replayed on connect. Before SDK 0.0.60, registrations made after the iframe loaded but before `connected` fired were lost; 0.0.60 replays those too, and marks the instance connected before your `connected` and `'*'` handlers run.
