@@ -134,8 +134,13 @@ jobs:
             tar -xzf digitalsamba-embedded-sdk-${STORED_VERSION}.tgz -C /tmp/sdk-old
             tar -xzf digitalsamba-embedded-sdk-${LATEST_VERSION}.tgz -C /tmp/sdk-new
 
-            # Diff the type definitions for meaningful changes
-            TYPE_DIFF=$(diff /tmp/sdk-old/package/dist/types/types.d.ts /tmp/sdk-new/package/dist/types/types.d.ts 2>/dev/null || true)
+            # Diff every declaration file (class members live in index.d.ts, not types.d.ts),
+            # ignoring the PACKAGE_VERSION constant that changes on every release
+            TYPE_DIFF=$(diff -ru -I 'PACKAGE_VERSION' -x '*.tsbuildinfo' /tmp/sdk-old/package/dist/types /tmp/sdk-new/package/dist/types 2>/dev/null || true)
+
+            # Runtime code changes in the ESM build, same exclusion; catches bug-fix releases
+            CODE_FILES=$(diff -ru -I 'PACKAGE_VERSION' -x '*.tsbuildinfo' -x '*.d.ts' /tmp/sdk-old/package/dist/esm /tmp/sdk-new/package/dist/esm 2>/dev/null \
+                           | awk '/^diff /{print $NF} /^Only in /{print}' | sed -E 's#/tmp/sdk-new/package/##; s#^Only in /tmp/sdk-(old|new)/package/#only in \1: #' || true)
 
             {
               echo "TYPE_CHANGES<<TYPE_EOF"
@@ -171,7 +176,20 @@ jobs:
                 echo "$TYPE_DIFF"
                 echo '```'
               else
-                echo "No type definition changes detected (may be internal/build changes only)."
+                echo "No type definition changes detected."
+              fi
+
+              echo ""
+              if [ -n "$CODE_FILES" ]; then
+                echo "### Runtime Code Changes"
+                echo ""
+                echo "Compiled code changed (besides \`PACKAGE_VERSION\`) in:"
+                echo ""
+                echo "$CODE_FILES" | while read -r f; do echo "- \`$f\`"; done
+                echo ""
+                echo "Diff \`dist/esm\` between the two tarballs to review behaviour changes (often bug fixes that affect documented behaviour)."
+              else
+                echo "No runtime code changes besides \`PACKAGE_VERSION\` (metadata-only release)."
               fi
 
               echo "TYPE_EOF"
