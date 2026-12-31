@@ -65,7 +65,7 @@ const sambaFrame = DigitalSambaEmbedded.createControl({
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `url` | string | Full iframe URL with token |
+| `url` | string | Full iframe URL with token. Must be `https://`: the SDK prepends `https://` to anything else, so `http://localhost:3000/room` silently becomes the broken `https://http://localhost:3000/room` |
 | `root` | HTMLElement | Container element for iframe |
 | `frame` | HTMLIFrameElement | Existing iframe to control |
 | `team` | string | Team identifier (alternative to url) |
@@ -911,7 +911,14 @@ sambaFrame.on('userJoined', (event: { data: { user: User; type: 'local' | 'remot
 
 ## Important: Wait Before Calling Methods
 
-The SDK **silently drops every message** sent to the room until the handshake completes — internally, any call made before the `connected` event is discarded rather than queued. Calling `disableAudio()` too early does nothing at all, with no error.
+Commands sent before the `connected` event are **silently dropped**, not queued, with no error. For example, an early `startRecording()` or `raiseHand()` does nothing.
+
+Some calls also save an initial setting, which the SDK sends in its `connect` message when the iframe loads. Called before the iframe loads, these do take effect:
+- `enableAudio()` / `disableAudio()`, `enableVideo()` / `disableVideo()`
+- `showToolbar()` / `hideToolbar()`, `showTopbar()` / `hideTopbar()`, `changeLayoutMode()`
+- `showCaptions()` / `hideCaptions()`, `enableVirtualBackground()`, `muteFrame()` / `unmuteFrame()`
+
+Between the iframe's load and `connected`, even these are lost. To set the starting state, prefer [`roomSettings`](#initoptions) in `createControl()`, which has no such gap.
 
 Wait for `roomJoined`, which fires once the local user is in the room and `localUser`, `roomState`, `features`, and permissions are all populated:
 

@@ -14,6 +14,8 @@ Build video conferencing into your applications using Digital Samba's prebuilt i
 
 ## Quick Start
 
+Before the first API call, check which environment the developer key belongs to. The examples here use production (`api.digitalsamba.com`).
+
 ### 1. Create a Room (Server-side)
 ```bash
 curl -X POST https://api.digitalsamba.com/api/v1/rooms \
@@ -30,7 +32,8 @@ const token = jwt.sign({
   td: "team-uuid",      // Your team ID
   rd: "room-uuid",      // Room ID from step 1
   u: "John Doe",        // User display name
-  role: "moderator"     // Optional: user role
+  role: "moderator",    // Optional: user role
+  exp: Math.floor(Date.now() / 1000) + 3600 // Expires in 1 hour
 }, DEVELOPER_KEY, { algorithm: 'HS256' });
 ```
 

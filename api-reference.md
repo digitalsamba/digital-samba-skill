@@ -45,7 +45,7 @@ Retrieve default settings applied to new rooms.
 **Response**: Object with the team's default room configuration (same settings as documented under [POST /api/v1/rooms](#rooms))
 
 ### PATCH /api/v1
-Update default room settings. Accepts the same settings as room creation (see the grouped tables under [POST /api/v1/rooms](#rooms)), plus team-only settings:
+Update default room settings. Accepts most of the room creation settings (see the grouped tables under [POST /api/v1/rooms](#rooms)), plus team-only settings:
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -57,10 +57,16 @@ Update default room settings. Accepts the same settings as room creation (see th
 {
   "domain": "custom.domain.com",
   "default_role": "attendee",
-  "session_length": 60,
-  "max_participants": 100
+  "session_length": 60
 }
 ```
+
+**Not accepted here** (set these on each room instead):
+- Identity: `description`, `friendly_url`, `privacy`, `external_id`, `tags`, `expires_at`, `webhooks`
+- Capacity and media: `max_participants`, `max_broadcasters`, `is_audio_only`, `broadcaster_tile_visibility`, `whip_enabled`
+- Breakouts: `breakout_rooms_enabled`, `breakouts`, `breakout_free_movement_enabled`, `breakout_return_to_main_room_enabled`, `breakout_timer_enabled`, `breakout_timer_duration`, `breakout_end_on_timer`
+- Restreaming: `restream_enabled`, `restream_type`, `restream_key`, `restream_url`, `restream_layout_mode`, `hide_tiles_in_restream_enabled`, `restream_logo_enabled`, `restream_autostart_enabled`, `participant_names_in_restream_enabled`, `restream_consent_message_enabled`
+- Telephony: `telephony_enabled`, `telephony_phone_number`, `telephony_pin_dtmf`
 
 ---
 
@@ -69,7 +75,7 @@ Update default room settings. Accepts the same settings as room creation (see th
 ### POST /api/v1/rooms
 Create a new room. All fields are **optional** — a room can be created with an empty body `{}` and will use your team's default settings.
 
-**Required fields**: None. All fields below are optional. Any setting omitted at room creation inherits the team default (managed via `PATCH /api/v1`). The same fields are accepted by `PATCH /api/v1/rooms/{room}`.
+**Required fields**: None. All fields below are optional. Any setting omitted at room creation inherits the team default, where there is one (managed via `PATCH /api/v1`). `PATCH /api/v1/rooms/{room}` accepts the same fields except `tags`, which can only be set at creation.
 
 #### Core
 
@@ -78,7 +84,7 @@ Create a new room. All fields are **optional** — a room can be created with an
 | `friendly_url` | string | URL-safe room path (3–32 chars, must be unique per team; auto-generated if omitted) |
 | `description` | string | Room description (3–500 chars) |
 | `external_id` | string | Assign the room an ID for integration on your side |
-| `tags` | array | Room tags |
+| `tags` | array | Room tags. Can only be set when the room is created |
 | `expires_at` | datetime | Room is automatically deleted after this time. Future date, format `YYYY-MM-DD hh:mm:ss` |
 | `privacy` | string | `"public"` (anyone with URL) or `"private"` (requires JWT token) |
 | `is_locked` | boolean | Locked rooms require acceptance to join. Single-role rooms cannot be locked |

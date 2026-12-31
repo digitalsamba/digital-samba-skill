@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.15] - 2026-12-31
+
+### Added
+
+- SKILL.md: reminder to check which environment a developer key belongs to before the first API call
+- SDK `url` option: documented that `http://` URLs are silently broken, because the SDK prepends `https://`
+
+### Fixed
+
+- `PATCH /api/v1`: listed the 32 room settings it does not accept, and removed `max_participants` from its example
+- `tags` can only be set when a room is created; `PATCH /api/v1/rooms/{room}` was documented as accepting it
+- "Testing SDK Events" Playwright example could never pass: it now reads `DSPayload.type` and polls for `roomJoined`
+- SDK calls before `connected`: audio, video, toolbar, topbar, layout, captions, virtual background and frame mute calls made before the iframe loads do take effect; they were documented as doing nothing
+- Quick start JWT now sets `exp`
+
 ## [1.2.14] - 2026-12-21
 
 ### Changed

@@ -799,21 +799,19 @@ test('SDK emits connection events', async ({ page }) => {
   const events: string[] = [];
   await page.exposeFunction('captureEvent', (name: string) => events.push(name));
 
-  // Inject event listener before SDK loads
+  // Inject event listener before SDK loads.
+  // The room posts { DSPayload: { type, data } } to the parent window.
   await page.addInitScript(() => {
     window.addEventListener('message', (e) => {
-      if (e.data?.type?.startsWith('digitalSamba:')) {
-        (window as any).captureEvent(e.data.type);
-      }
+      const type = e.data?.DSPayload?.type;
+      if (type) (window as any).captureEvent(type);
     });
   });
 
   await page.goto('/room/test-room?token=...');
 
-  // Wait for connection
-  await page.waitForTimeout(10000);
-
-  expect(events).toContain('digitalSamba:userJoined');
+  // Poll until the local user is in the room
+  await expect.poll(() => events, { timeout: 30000 }).toContain('roomJoined');
 });
 ```
 
