@@ -200,6 +200,51 @@ jobs:
             echo "SDK version unchanged"
           fi
 
+      - name: Check the blog post against the README
+        id: blog-check
+        run: |
+          set +e
+          PROBLEMS=$(node .github/scripts/check-blog-post.mjs)
+          CODE=$?
+          echo "$PROBLEMS"
+          if [ "$CODE" -eq 1 ]; then
+            {
+              echo "blog_stale=true"
+              echo "PROBLEMS<<BLOG_EOF"
+              echo "$PROBLEMS"
+              echo "BLOG_EOF"
+            } >> $GITHUB_OUTPUT
+          elif [ "$CODE" -ne 0 ]; then
+            # Don't stop the API and SDK issues from being created
+            echo "::warning::Could not check the blog post, see the log above"
+          fi
+
+      - name: Create issue for a stale blog post
+        if: steps.blog-check.outputs.blog_stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBLEMS: ${{ steps.blog-check.outputs.PROBLEMS }}
+        run: |
+          EXISTING=$(gh issue list --label "blog-update" --state open --json number --jq 'length')
+          if [ "$EXISTING" -gt 0 ]; then
+            echo "Blog update issue already exists"
+            exit 0
+          fi
+
+          {
+            echo "The [blog post about this skill](https://www.digitalsamba.com/blog/digital-samba-skill-for-claude) no longer matches \`README.md\`."
+            echo ""
+            echo "$PROBLEMS"
+            echo ""
+            echo "Update the post, or \`README.md\` if the post is right."
+          } > /tmp/issue-body.md
+
+          gh issue create \
+            --title "Blog post is out of date" \
+            --label "blog-update" \
+            --label "needs-review" \
+            --body-file /tmp/issue-body.md
+
       - name: Create issue for API changes
         if: steps.api-check.outputs.api_changed == 'true'
         env:
