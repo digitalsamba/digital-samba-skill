@@ -2,10 +2,10 @@
 
 <img src="assets/embedded-app-icon.png" alt="Digital Samba" width="80">
 
-# Digital Samba Skill for AI Coding Agents
+# Digital Samba Agent Skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Claude](https://img.shields.io/badge/Claude-Skill-blueviolet)](https://docs.anthropic.com/en/docs/claude-code/skills)
+[![Agent Skills](https://img.shields.io/badge/Agent-Skill-blueviolet)](https://agentskills.io)
 [![Version](https://img.shields.io/github/v/release/digitalsamba/digital-samba-skill)](https://github.com/digitalsamba/digital-samba-skill/releases)
 
 AI-assisted development for embedding white-label video conferencing into your platform.
@@ -16,15 +16,15 @@ AI-assisted development for embedding white-label video conferencing into your p
 
 ---
 
-## 🤖 What is an AI Coding Agent Skill?
+## 🤖 What is an Agent Skill?
 
 A **skill** gives your AI coding agent domain expertise. It's a set of markdown files that teach your AI agent about a specific API, SDK, or workflow. When you install this skill, your AI agent understands Digital Samba's video conferencing platform and can write integration code, explain concepts, and troubleshoot issues—without you having to paste documentation into every conversation.
 
-Works with both **Claude Code** (CLI) and **Claude Desktop**.
+Works with **Claude Code**, **Claude Desktop** and **Codex**. It uses the open [Agent Skills](https://agentskills.io) format, so other tools that support the format should be able to load it too.
 
-> **Note:** Skills install differently on each platform. Claude Code installs it as a plugin or from a project folder (`.claude/skills/`), while Claude Desktop uses a ZIP upload. We provide both methods below.
+> **Note:** The skill is the same everywhere, but each tool installs it differently. Follow the section for yours below.
 
-[Learn more about skills →](https://docs.anthropic.com/en/docs/claude-code/skills)
+[Learn more about skills →](https://agentskills.io)
 
 ---
 
@@ -66,6 +66,12 @@ git submodule add https://github.com/digitalsamba/digital-samba-skill.git .claud
 
 > Git leaves submodules empty in new worktrees. Run `git submodule update --init` in each one, or use the plugin.
 
+To switch from the submodule to the plugin, install the plugin, then remove the submodule and commit:
+
+```bash
+git rm .claude/skills/digital-samba
+```
+
 **Option C: Manual copy**
 
 ```bash
@@ -74,6 +80,18 @@ mkdir -p your-project/.claude/skills/digital-samba
 cp /tmp/ds-skill/{SKILL,api-reference,sdk-reference,patterns,jwt-tokens}.md /tmp/ds-skill/VERSION your-project/.claude/skills/digital-samba/
 cp -R /tmp/ds-skill/examples your-project/.claude/skills/digital-samba/
 ```
+
+### Codex and other agents
+
+Run this in your project. It uses the open-source [`skills`](https://github.com/vercel-labs/skills) installer and needs Node.js:
+
+```bash
+npx skills add digitalsamba/digital-samba-skill -a codex
+```
+
+The skill goes into `.agents/skills/digital-samba`. Add `-g` to install it for all your projects instead. For another agent, leave out `-a codex` and choose yours from the list.
+
+> Don't add this repo as a plugin marketplace in Codex. The install reports success, but Codex doesn't load the skill from it.
 
 ### Claude Desktop
 
@@ -89,7 +107,7 @@ If your sidebar shows **Customize** instead, go to **Customize > Skills**, click
 
 ## 💬 Usage
 
-Once installed, your AI agent understands Digital Samba's entire platform. Invoke the skill explicitly for best results:
+Once installed, your AI agent understands Digital Samba's entire platform. Name Digital Samba in your request for best results (in Codex you can also type `$digital-samba`):
 
 ### Build Complete Features
 
@@ -183,7 +201,7 @@ The `examples/` directory contains ready-to-use code for common integration scen
 ## 📋 Requirements
 
 - **Digital Samba Account** - Get your Developer Key from [dashboard.digitalsamba.com](https://dashboard.digitalsamba.com)
-- **Claude Code** (CLI) or **Claude Desktop** with project skills enabled
+- **Claude Code**, **Claude Desktop**, **Codex** or another agent that supports [Agent Skills](https://agentskills.io)
 
 ---
 
@@ -209,8 +227,9 @@ We update this skill when Digital Samba releases new API endpoints or SDK featur
 
 | Install Method | Update Command |
 |----------------|----------------|
-| **Plugin** | Automatic if auto-update is on. Otherwise run `/plugin marketplace update digitalsamba` in Claude Code, then `claude plugin update digital-samba@digitalsamba` in your shell, and restart Claude Code |
+| **Claude Code plugin** | Automatic if auto-update is on. Otherwise run `/plugin marketplace update digitalsamba` in Claude Code, then `claude plugin update digital-samba@digitalsamba` in your shell, and restart Claude Code |
 | **Submodule** | `git submodule update --remote .claude/skills/digital-samba` |
+| **`npx skills`** (Codex and others) | `npx skills update digital-samba` |
 | **Manual copy** | Re-run the install commands above |
 | **Claude Desktop** | Download latest ZIP from [Releases](https://github.com/digitalsamba/digital-samba-skill/releases) and re-upload |
 
