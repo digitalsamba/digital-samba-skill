@@ -22,7 +22,7 @@ A **skill** gives your AI coding agent domain expertise. It's a set of markdown 
 
 Works with both **Claude Code** (CLI) and **Claude Desktop**.
 
-> **Note:** Skills install differently on each platform. Claude Code uses project-level folders (`.claude/skills/`), while Claude Desktop uses a ZIP upload via Settings. We provide both methods below.
+> **Note:** Skills install differently on each platform. Claude Code installs it as a plugin or from a project folder (`.claude/skills/`), while Claude Desktop uses a ZIP upload. We provide both methods below.
 
 [Learn more about skills →](https://docs.anthropic.com/en/docs/claude-code/skills)
 
@@ -44,16 +44,29 @@ Building a telehealth app? Online learning platform? Virtual consultation servic
 
 ### Claude Code (CLI)
 
-<img src="assets/claude-code-install.gif" alt="Claude Code Installation" width="600">
+**Option A: Plugin (recommended)** - Works in every project and git worktree, and can update itself
 
-**Option A: Git submodule (recommended)** - Enables easy updates via git
+In a Claude Code session:
+
+```
+/plugin marketplace add digitalsamba/digital-samba-skill
+/plugin install digital-samba@digitalsamba
+```
+
+To get new versions automatically, open `/plugin`, go to **Marketplaces**, select `digitalsamba` and turn on auto-update. It is off by default.
+
+**Option B: Git submodule** - Pins the skill version in your repository
+
+<img src="assets/claude-code-install.gif" alt="Installing the skill as a git submodule" width="600">
 
 ```bash
 cd your-project
 git submodule add https://github.com/digitalsamba/digital-samba-skill.git .claude/skills/digital-samba
 ```
 
-**Option B: Manual copy**
+> Git leaves submodules empty in new worktrees. Run `git submodule update --init` in each one, or use the plugin.
+
+**Option C: Manual copy**
 
 ```bash
 git clone https://github.com/digitalsamba/digital-samba-skill.git /tmp/ds-skill
@@ -67,8 +80,10 @@ cp -R /tmp/ds-skill/examples your-project/.claude/skills/digital-samba/
 <img src="assets/claude-desktop-install.gif" alt="Claude Desktop Installation" width="600">
 
 1. Download `digital-samba.zip` from [Releases](https://github.com/digitalsamba/digital-samba-skill/releases)
-2. Open Claude Desktop → Settings → Capabilities → Skills
-3. Click "Upload skill" and select the downloaded ZIP
+2. Click **Plugins** in the sidebar, then **Add** > **Upload plugin**
+3. Select the downloaded ZIP
+
+If your sidebar shows **Customize** instead, go to **Customize > Skills**, click **+**, then **+ Create skill** > **Upload a skill**.
 
 ---
 
@@ -131,7 +146,7 @@ to S3 and email users when their transcript is ready"
 | File | Description |
 |------|-------------|
 | `SKILL.md` | Quick start guide and overview |
-| `api-reference.md` | Complete REST API reference (147 endpoints) |
+| `api-reference.md` | Complete REST API reference (161 endpoints) |
 | `sdk-reference.md` | SDK methods, events, and properties |
 | `patterns.md` | Integration patterns + iframe sizing guide |
 | `jwt-tokens.md` | Token authentication and user identity |
@@ -178,6 +193,7 @@ The `examples/` directory contains ready-to-use code for common integration scen
 |----------|------|
 | REST API Docs | [developer.digitalsamba.com/rest-api](https://developer.digitalsamba.com/rest-api/) |
 | SDK on NPM | [@digitalsamba/embedded-sdk](https://www.npmjs.com/package/@digitalsamba/embedded-sdk) |
+| MCP server | [digitalsamba/embedded-api-mcp-server](https://github.com/digitalsamba/embedded-api-mcp-server): manage rooms, sessions and recordings from your AI assistant. The skill helps you write integration code; the MCP server works on your account |
 | Dashboard | [dashboard.digitalsamba.com](https://dashboard.digitalsamba.com) |
 | Support | [support.digitalsamba.com](https://support.digitalsamba.com) |
 
@@ -193,6 +209,7 @@ We update this skill when Digital Samba releases new API endpoints or SDK featur
 
 | Install Method | Update Command |
 |----------------|----------------|
+| **Plugin** | Automatic if auto-update is on. Otherwise run `/plugin marketplace update digitalsamba` in Claude Code, then `claude plugin update digital-samba@digitalsamba` in your shell, and restart Claude Code |
 | **Submodule** | `git submodule update --remote .claude/skills/digital-samba` |
 | **Manual copy** | Re-run the install commands above |
 | **Claude Desktop** | Download latest ZIP from [Releases](https://github.com/digitalsamba/digital-samba-skill/releases) and re-upload |

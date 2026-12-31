@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-31
+
+### Added
+
+- Claude Code plugin install: `/plugin marketplace add digitalsamba/digital-samba-skill`, then `/plugin install digital-samba@digitalsamba`. Existing submodule and manual installs keep working unchanged
+- SKILL.md: how to update a plugin install
+
+### Changed
+
+- SKILL.md: the version check reads the `VERSION` file next to SKILL.md, so it works for every install method
+
 ## [1.2.15] - 2026-12-31
 
 ### Added

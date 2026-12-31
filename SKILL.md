@@ -172,8 +172,13 @@ For detailed troubleshooting steps, diagnostic code examples, and API error brea
 
 To check if your installed skill is up to date:
 
-1. **Local version**: `cat .claude/skills/digital-samba/VERSION`
+1. **Local version**: read the `VERSION` file in the same directory as this SKILL.md
 2. **Latest version**: `curl -s https://api.github.com/repos/digitalsamba/digital-samba-skill/releases/latest | grep '"tag_name"'`
+
+**To update (plugin install):** run `/plugin marketplace update digitalsamba` in Claude Code, then this in the shell, and restart Claude Code:
+```bash
+claude plugin update digital-samba@digitalsamba
+```
 
 **To update (submodule install):**
 ```bash

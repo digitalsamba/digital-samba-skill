@@ -15,6 +15,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Check versions match the tag
+        run: |
+          TAG_VERSION=${GITHUB_REF_NAME#v}
+          FILE_VERSION=$(tr -d '[:space:]' < VERSION)
+          PLUGIN_VERSION=$(jq -r '.plugins[] | select(.name == "digital-samba") | .version' .claude-plugin/marketplace.json)
+          echo "tag=$TAG_VERSION VERSION=$FILE_VERSION marketplace.json=$PLUGIN_VERSION"
+          # Plugin users only receive an update when the marketplace.json version changes
+          if [ "$FILE_VERSION" != "$TAG_VERSION" ] || [ "$PLUGIN_VERSION" != "$TAG_VERSION" ]; then
+            echo "::error::VERSION and .claude-plugin/marketplace.json must both match the tag"
+            exit 1
+          fi
+
       - name: Create skill zip
         run: |
           # Extract version from tag (e.g., v1.0.2 -> 1.0.2)
